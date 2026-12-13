@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { dailyPick, weeklyPick, weeklyEligible } from '../src/curate.js';
 import type { SiteEntry } from '../src/dedupe.js';
-import type { ProbeResult } from '../src/probe.js';
+import { deriveConfidence, type ProbeResult } from '../src/probe.js';
 import type { SiteStateRecord } from '../src/sitestate.js';
 
 let orderSeq = 0;
@@ -11,16 +11,19 @@ function entry(key: string): SiteEntry {
 }
 
 function result(over: Partial<ProbeResult>): ProbeResult {
-  return {
+  const base: ProbeResult = {
     state: 'alive',
     reason: '',
     kind: 'json',
     probeUrl: null,
     latencyMs: 100,
     probeKind: 'vod',
+    confidence: 'usable',
     elapsedMs: 0,
     ...over,
   };
+  base.confidence = deriveConfidence(base);
+  return base;
 }
 
 test('每日精选：层级优先，同级按延迟升序，取前 N', () => {

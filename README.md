@@ -98,7 +98,8 @@ options:
   jarCheck: true
   includeMerged: true    # 多仓里是否附带「全部合集」
   # 新增测活/分层旋钮（详见 docs/strategy.md）：
-  # probeKeywords / probeMinBody / allowEmptyResult / mainTopN / dailyTopN / weeklyTopN
+  # probeKeywords / probeMinBody / allowEmptyResult / mediaVerify / mainMinProbeKind
+  # fullKeepUnverified / guardMinMainSites / guardMinAllSites / mainTopN / dailyTopN / weeklyTopN
   # adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords
 
 sources:
@@ -170,7 +171,7 @@ npm run remove -- 某接口
 - `dead`：只有 404 / 410 / 永久 DNS 失败（ENOTFOUND）才判死
 - `uncertain`：403、人机验证页、超时、证书错误、200 但返回 HTML——都不算死
 
-内容校验链：XML 接口补 `ac=videolist`、JSON 补 `ac=detail`，按「搜索 → 详情 → 取链 → 媒体探测」走（`probeDepth: full` 才做后两步），支持多关键词兜底与 HTTP/HTTPS 互切。
+内容校验链：XML 接口补 `ac=videolist`、JSON 补 `ac=detail`，拿到真视频后再按「详情 → 取链 → 媒体探测」走（`mediaVerify` 控制），支持多关键词兜底、嵌套信封识别与 HTTP/HTTPS 互切。
 
 爬虫站（type:3）分两级还原：
 

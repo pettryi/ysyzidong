@@ -30,11 +30,12 @@ test('脚本抠接口：从 csp/js 文本正则提取 api.php', () => {
   assert.equal(extractApiFromScript('no api here').length, 0);
 });
 
-test('排序键：vod > empty > spider > fail，同级按耗时升序', () => {
+test('排序键：vod > empty > spider > fail，同级媒体可达优先，再按耗时升序', () => {
   assert.ok(rankKey({ probeKind: 'vod', latencyMs: 500 })[0] < rankKey({ probeKind: 'empty', latencyMs: 10 })[0]);
   assert.ok(rankKey({ probeKind: 'empty', latencyMs: 10 })[0] < rankKey({ probeKind: 'spider', latencyMs: 10 })[0]);
   assert.ok(rankKey({ probeKind: 'spider', latencyMs: 10 })[0] < rankKey({ probeKind: 'fail', latencyMs: 10 })[0]);
-  assert.ok(rankKey({ probeKind: 'vod', latencyMs: 300 })[1] < rankKey({ probeKind: 'vod', latencyMs: 900 })[1]);
+  assert.ok(rankKey({ probeKind: 'vod', latencyMs: 300, media: 'ok' })[1] < rankKey({ probeKind: 'vod', latencyMs: 100, media: 'fail' })[1]);
+  assert.ok(rankKey({ probeKind: 'vod', latencyMs: 300 })[2] < rankKey({ probeKind: 'vod', latencyMs: 900 })[2]);
 });
 
 test('黑名单：站名与 jar 类名命中剔除；未命中保留', () => {

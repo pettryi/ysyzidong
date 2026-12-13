@@ -30,12 +30,17 @@ options:
   probeEnabled: true
   probeConcurrency: 12    # 并发探测数
   probeTimeoutMs: 6000    # 单次请求超时
-  probeDepth: basic       # basic=验接口能不能出数据；full=再走 搜索→详情→取链→媒体探测
+  probeDepth: basic       # 保留深度开关；媒体链路由 mediaVerify 控制
   probeRetryDead: 1       # 判死后同轮复探次数
   tlsDowngrade: true      # 证书严格校验，失败时按 host 降级一次并记入 TLS 审计
   probeKeywords: [电影, 热门, 新片]   # 换词搜索兜底，单一词恰好空结果不误杀
   probeMinBody: 20        # 有效响应体最小字节数，过短按无效
   allowEmptyResult: true  # 标准空结果（结构正常、列表为空）视为存活
+  mediaVerify: true       # 拿到真视频的 http CMS 站，再走 详情→取链→媒体轻量校验
+  mainMinProbeKind: vod   # 主订阅/精选准入最低层级：vod=只认真视频 / empty / any
+  fullKeepUnverified: true # 全量合集是否保留未验证站；false 则全量也按准入层级剔除
+  guardMinMainSites: 3    # 主订阅筛完低于该数量时放宽内容门槛，避免空仓
+  guardMinAllSites: 3     # 全量筛完低于该数量时放宽，避免空仓
   mainTopN: 0             # 主订阅按 内容层级→延迟 排序后保留 N 站；0=不限
   dailyTopN: 60           # 每日精选：当日按 层级→速度 取前 N 站
   weeklyTopN: 60          # 每周高质量精选：准入过滤后按 稳定性→层级→速度→画质 取前 N 站

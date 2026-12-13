@@ -59,6 +59,16 @@ export interface AppOptions {
   badKeywords: string[];
   /** 标准空结果（结构正常、列表为空）是否视为存活 */
   allowEmptyResult: boolean;
+  /** 对拿到真视频的 http CMS 站，是否再走详情→取链→媒体轻量校验 */
+  mediaVerify: boolean;
+  /** 主订阅/精选仓准入的最低内容层级：vod=只认真视频，empty=放宽到空结果，any=不筛内容 */
+  mainMinProbeKind: 'vod' | 'empty' | 'any';
+  /** 全量合集是否保留未验证站（unverified/low）；false 则全量也按准入层级剔除 */
+  fullKeepUnverified: boolean;
+  /** 主订阅筛完低于该数量时，放宽内容门槛，避免误杀到空仓 */
+  guardMinMainSites: number;
+  /** 全量合集筛完低于该数量时熔断式放宽，避免产物空仓 */
+  guardMinAllSites: number;
   /** 主订阅按速度/类型排序后最多保留 N 站；0 = 不限 */
   mainTopN: number;
   /** 每日精选：当日按 层级→速度 取前 N 站；0 = 不限 */
@@ -134,6 +144,11 @@ export const DEFAULT_OPTIONS: AppOptions = {
   invalidKeywords: [],
   badKeywords: [],
   allowEmptyResult: true,
+  mediaVerify: true,
+  mainMinProbeKind: 'vod',
+  fullKeepUnverified: true,
+  guardMinMainSites: 3,
+  guardMinAllSites: 3,
   mainTopN: 0,
   dailyTopN: 60,
   weeklyTopN: 60,

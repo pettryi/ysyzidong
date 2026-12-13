@@ -41,6 +41,11 @@ export function weeklyEligible(result: ProbeResult | undefined): boolean {
   return result.probeKind === 'vod' || result.media === 'ok';
 }
 
+/** 每日精选准入：口径与每周一致，避免空结果/未验证爬虫站混进精选仓 */
+export function dailyEligible(result: ProbeResult | undefined): boolean {
+  return weeklyEligible(result);
+}
+
 /** 每日精选排序键：层级 → 延迟 */
 export function dailyRankKey(a: SiteEntry, b: SiteEntry, results: Map<string, ProbeResult>): number {
   const ra = results.get(String(a.site.key ?? ''));
@@ -75,13 +80,14 @@ export function weeklyRankKey(
   return qb - qa;
 }
 
-/** 每日 Top N：全量保留站里按层级+速度取前 N */
+/** 每日 Top N：准入过滤后按层级+速度取前 N */
 export function dailyPick(
   entries: SiteEntry[],
   results: Map<string, ProbeResult>,
   n: number,
 ): SiteEntry[] {
-  const sorted = [...entries].sort((a, b) => dailyRankKey(a, b, results));
+  const eligible = entries.filter((e) => dailyEligible(results.get(String(e.site.key ?? ''))));
+  const sorted = eligible.sort((a, b) => dailyRankKey(a, b, results));
   return n > 0 ? sorted.slice(0, n) : sorted;
 }
 

@@ -6,6 +6,7 @@ import { buildProbePlan, createProbeContext, probeSite, probeSites } from '../sr
 
 const ALIVE_JSON = JSON.stringify({ class: [{ 1: '电影' }], list: [{ vod_id: 1, vod_name: '测试片' }] });
 const EMPTY_JSON = JSON.stringify({ class: [], list: [] });
+const NESTED_JSON = JSON.stringify({ code: 1, msg: 'ok', data: { list: [{ vod_id: 9, vod_name: '嵌套片' }] } });
 
 async function startServer(): Promise<{ server: Server; base: string }> {
   const server = createServer((req, res) => {
@@ -18,6 +19,11 @@ async function startServer(): Promise<{ server: Server; base: string }> {
     if (url.startsWith('/empty')) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(EMPTY_JSON);
+      return;
+    }
+    if (url.startsWith('/nested')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(NESTED_JSON);
       return;
     }
     if (url.startsWith('/xml')) {
@@ -64,6 +70,19 @@ test('测活三态：200 有数据 alive，空结果 alive+empty', async () => {
     const empty = await probeSite({ type: 1, api: `${base}/empty` }, ctx);
     assert.equal(empty.state, 'alive');
     assert.equal(empty.empty, true);
+  } finally {
+    server.close();
+  }
+});
+
+test('嵌套信封：data.list 里的视频条目也能识别为真视频', async () => {
+  const { server, base } = await startServer();
+  try {
+    const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 0, allowPrivate: true }, async () => {});
+    const result = await probeSite({ type: 1, api: `${base}/nested` }, ctx);
+    assert.equal(result.state, 'alive');
+    assert.equal(result.probeKind, 'vod');
+    assert.ok(result.confidence === 'verified' || result.confidence === 'usable');
   } finally {
     server.close();
   }

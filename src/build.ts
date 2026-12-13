@@ -294,6 +294,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     invalidKeywords: config.options.invalidKeywords,
     badKeywords: config.options.badKeywords,
     allowEmptyResult: config.options.allowEmptyResult,
+    mediaVerify: config.options.mediaVerify,
   });
 
   let probed = 0;
@@ -320,12 +321,27 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     log(`  测活完成，用时 ${Math.round((Date.now() - startedAt) / 1000)}s`);
   }
 
-  const keep = (entry: SiteEntry, scope: 'main' | 'full'): boolean => {
+  const recordOf = (entry: SiteEntry) => {
     const key = String(entry.site.key ?? '');
-    const result = probeResults.get(key);
-    if (!result) return true;
-    const fp = fingerprintByKey.get(key) ?? key;
-    return !shouldDrop(result.state, ledger.get(fp), scope);
+    return ledger.get(fingerprintByKey.get(key) ?? key);
+  };
+  const resultOf = (entry: SiteEntry): ProbeResult | undefined =>
+    probeResults.get(String(entry.site.key ?? ''));
+
+  /** 账本衰减/连续失败口径下是否剔除（与内容门槛无关） */
+  const ledgerDrop = (entry: SiteEntry, scope: 'main' | 'full'): boolean => {
+    const result = resultOf(entry);
+    if (!result) return false;
+    return shouldDrop(result.state, recordOf(entry), scope);
+  };
+
+  /** 内容准入：达到配置的最低层级才允许进主订阅/精选 */
+  const admitsContent = (entry: SiteEntry): boolean => {
+    const result = resultOf(entry);
+    const min = config.options.mainMinProbeKind;
+    if (!result || min === 'any') return true;
+    if (min === 'empty') return result.probeKind !== 'fail' && result.probeKind !== 'spider';
+    return result.probeKind === 'vod';
   };
 
   const byRank = (a: SiteEntry, b: SiteEntry): number => {
@@ -333,12 +349,24 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     const rb = probeResults.get(String(b.site.key ?? ''));
     const ka = rankKey(ra ?? { probeKind: 'fail', latencyMs: 0 });
     const kb = rankKey(rb ?? { probeKind: 'fail', latencyMs: 0 });
-    return ka[0] - kb[0] || ka[1] - kb[1];
+    return ka[0] - kb[0] || ka[1] - kb[1] || ka[2] - kb[2];
   };
 
-  let mainSites = split.normal.filter((entry) => keep(entry, 'main'));
-  const fullSites = split.normal.filter((entry) => keep(entry, 'full')).sort(byRank);
-  const adultSites = split.adult.filter((entry) => keep(entry, 'full'));
+  // 主订阅：账本剔除 + 内容准入；筛完低于保底数量时放宽内容门槛，避免空仓
+  let mainSites = split.normal.filter((e) => !ledgerDrop(e, 'main') && admitsContent(e));
+  if (mainSites.length < config.options.guardMinMainSites) {
+    mainSites = split.normal.filter((e) => !ledgerDrop(e, 'main'));
+  }
+
+  // 全量合集：默认保留未验证站并排在最后；关闭 fullKeepUnverified 时同样按内容准入
+  let fullSites = split.normal.filter((e) => !ledgerDrop(e, 'full'));
+  if (!config.options.fullKeepUnverified) {
+    const strict = fullSites.filter((e) => admitsContent(e));
+    if (strict.length >= config.options.guardMinAllSites) fullSites = strict;
+  }
+  fullSites = fullSites.sort(byRank);
+
+  const adultSites = split.adult.filter((entry) => !ledgerDrop(entry, 'full'));
 
   // 主订阅：按「内容层级 → 响应耗时」排序，取 Top N（0 = 不限），快速线路优先
   mainSites = mainSites.sort(byRank);
@@ -361,6 +389,12 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
       reconstructed: values.filter((r) => Boolean(r.reconstructed)).length,
       mediaOk: values.filter((r) => r.media === 'ok').length,
       mediaFail: values.filter((r) => r.media === 'fail').length,
+      confidence: {
+        verified: values.filter((r) => r.confidence === 'verified').length,
+        usable: values.filter((r) => r.confidence === 'usable').length,
+        low: values.filter((r) => r.confidence === 'low').length,
+        unverified: values.filter((r) => r.confidence === 'unverified').length,
+      },
       qualityTiers: values.reduce<Record<string, number>>((acc, r) => {
         if (r.qualityTier) acc[r.qualityTier] = (acc[r.qualityTier] ?? 0) + 1;
         return acc;
@@ -871,9 +905,9 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     }`,
     `- 空结果 ${livenessStats.empty} 个（活着但没数据，未剔除）`,
     `- spider 站还原真实 API 探测 ${livenessStats.reconstructed} 个`,
-    config.options.probeDepth === 'full'
+    config.options.mediaVerify
       ? `- 媒体探测：可拉流 ${livenessStats.mediaOk} / 取不到 ${livenessStats.mediaFail}`
-      : '- 媒体探测：本次未开启（probeDepth=basic）',
+      : '- 媒体探测：本次未开启（mediaVerify=false）',
     '',
     '## 衰减与熔断',
     '',

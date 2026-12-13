@@ -10,6 +10,14 @@ export type LivenessState = 'alive' | 'dead' | 'uncertain';
 export type ProbeKind = 'json' | 'xml' | 'spider' | 'external' | 'unknown';
 /** 探测到的内容层级：拿到真视频 > 标准空结果 > 爬虫未测内容 > 失败，供排序使用 */
 export type ProbeContentKind = 'vod' | 'empty' | 'spider' | 'fail';
+/**
+ * 置信度分层（区分「接口通了」与「真有内容可播」）：
+ * - verified：拿到真视频且媒体探测通过
+ * - usable：拿到真视频条目，但媒体未验/未通过
+ * - low：结构正常但列表为空
+ * - unverified：爬虫站无法还原 / 网络失败 / 内容无效
+ */
+export type Confidence = 'verified' | 'usable' | 'low' | 'unverified';
 
 export interface TlsAuditEntry {
   host: string;
@@ -34,6 +42,8 @@ export interface ProbeResult {
   latencyMs: number;
   /** 内容层级：vod / empty / spider / fail，供排序使用 */
   probeKind: ProbeContentKind;
+  /** 置信度：verified / usable / low / unverified，供分级出仓使用 */
+  confidence: Confidence;
   qualityTier?: QualityTier;
   qualityEvidence?: string;
   resolution?: string;
@@ -61,6 +71,8 @@ export interface ProbeOptions {
   badKeywords: string[];
   /** 标准空结果（结构正常、列表为空）是否视为存活 */
   allowEmptyResult: boolean;
+  /** 对 http CMS 拿到真视频后，是否再走「详情→取链→媒体探测」轻量校验 */
+  mediaVerify: boolean;
 }
 
 export const DEFAULT_PROBE_OPTIONS: ProbeOptions = {
@@ -75,6 +87,7 @@ export const DEFAULT_PROBE_OPTIONS: ProbeOptions = {
   invalidKeywords: [],
   badKeywords: [],
   allowEmptyResult: true,
+  mediaVerify: true,
 };
 
 interface RawResponse {
@@ -380,6 +393,24 @@ function looksLikeVodItem(obj: unknown): boolean {
 }
 
 /**
+ * 递归收集 JSON 里所有可能是视频列表的数组（含嵌套信封 data.list / data.items /
+ * records / vod_list 等），深度上限 3，避免把整棵对象树翻到底。
+ */
+function collectArrays(node: unknown, out: [string, unknown[]][], depth: number): void {
+  if (depth > 3) return;
+  if (Array.isArray(node)) {
+    out.push(['list', node]);
+    for (const child of node) collectArrays(child, out, depth + 1);
+    return;
+  }
+  if (!node || typeof node !== 'object') return;
+  for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+    if (Array.isArray(v)) out.push([k, v]);
+    else collectArrays(v, out, depth + 1);
+  }
+}
+
+/**
  * 区分「真视频 / 标准空结果 / 错误页」。
  * 口径移植自 Python 仓 main.py::classify_content，并结合本仓的 HTML 壳站处理。
  */
@@ -439,13 +470,7 @@ function judgeContent(
   if (!data || typeof data !== 'object') return { ok: false, empty: false, invalid: true, kind: 'invalid', reason: 'JSON 不是对象' };
 
   const containers: [string, unknown[]][] = [];
-  if (Array.isArray(data)) {
-    containers.push(['list', data]);
-  } else {
-    for (const [k, v] of Object.entries(data as Record<string, unknown>)) {
-      if (Array.isArray(v)) containers.push([k, v]);
-    }
-  }
+  collectArrays(data, containers, 0);
 
   // 任意列表里出现视频条目 → 有效
   for (const [, list] of containers) {
@@ -468,7 +493,9 @@ function judgeContent(
     return { ok: false, empty: false, invalid: true, kind: 'invalid', reason: `错误响应 code=${String(code)}` };
   }
 
-  const emptyList = containers.some(([k, v]) => ['list', 'data', 'videos', 'results', 'result'].includes(k) && v.length === 0);
+  const emptyList = containers.some(
+    ([k, v]) => ['list', 'data', 'videos', 'results', 'result', 'items', 'records', 'vod_list'].includes(k) && v.length === 0,
+  );
   const hasCmsMeta = [...dkeys].filter((k) => CMS_META_KEYS.has(k)).length >= 2;
 
   if (emptyList && hasCmsMeta) {
@@ -517,6 +544,7 @@ async function probeOnce(
     reconstructed: false,
     latencyMs: 0,
     probeKind: 'fail',
+    confidence: 'unverified',
     elapsedMs: 0,
   };
 
@@ -619,9 +647,12 @@ async function probeOnce(
 }
 
 /** 排序键：内容层级越靠前越好，同级按响应耗时升序；返回可比较的元组 */
-export function rankKey(result: Pick<ProbeResult, 'probeKind' | 'latencyMs'>): [number, number] {
+export function rankKey(
+  result: Pick<ProbeResult, 'probeKind' | 'latencyMs' | 'media'>,
+): [number, number, number] {
   const tier = result.probeKind === 'vod' ? 0 : result.probeKind === 'empty' ? 1 : result.probeKind === 'spider' ? 2 : 3;
-  return [tier, Number(result.latencyMs || 0)];
+  const mediaOk = result.media === 'ok' ? 0 : 1;
+  return [tier, mediaOk, Number(result.latencyMs || 0)];
 }
 
 interface MediaVerify {
@@ -889,13 +920,27 @@ export async function probeSite(site: SiteConfig, ctx: ProbeContext, origin?: st
     result = again.state === 'dead' ? again : { ...again, state: 'uncertain', reason: `复探结果：${again.reason}` };
   }
 
-  if (result.state === 'alive' && ctx.options.depth === 'full') {
+  // 媒体轻量校验：拿到真视频条目后，再走「详情→取链→媒体探测」（仅 http CMS）
+  if (
+    result.state === 'alive' &&
+    result.probeKind === 'vod' &&
+    ctx.options.mediaVerify &&
+    isHttpUrl(String(site.api ?? ''))
+  ) {
     const mv = await probeMedia(site, ctx.options);
     result.media = mv.media;
     if (mv.resolution) result.resolution = mv.resolution;
     if (mv.qualityTier) result.qualityTier = mv.qualityTier;
   }
+  result.confidence = deriveConfidence(result);
   return result;
+}
+
+/** 由内容层级 + 媒体结果推导置信度分层 */
+export function deriveConfidence(result: ProbeResult): Confidence {
+  if (result.probeKind === 'vod') return result.media === 'ok' ? 'verified' : 'usable';
+  if (result.probeKind === 'empty') return 'low';
+  return 'unverified';
 }
 
 /** 并发跑一批站点，返回 key → 结果。origin = 该站点所属配置源的地址（解析 ext 相对路径要用） */
@@ -925,6 +970,7 @@ export async function probeSites(
           probeUrl: null,
           latencyMs: 0,
           probeKind: 'fail',
+          confidence: 'unverified',
           elapsedMs: 0,
         });
       }
