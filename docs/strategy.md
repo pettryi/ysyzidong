@@ -64,7 +64,8 @@
 - `src/normalize.ts`：剔除无任何可用接口的占位/分组行（无 api、无类名、无脚本引用）。
 - `src/build.ts`：黑名单前置剔除；主/全量按 `rankKey` 排序；`mainTopN` 截断；成人站名脱敏；按画质档出 `quality/<tier>.json` 画质池；状态补画质档统计。
 - `src/config.ts`：新增 `probeKeywords / probeMinBody / allowEmptyResult / mainTopN / qualityPoolMinSites / adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords`。
-- 测试：新增 `test/strategy.test.ts`（画质识别、脚本抠接口、排序键、黑名单、脱敏）；补充占位行剔除用例。
+- `src/merge.ts`：补齐 `headers / proxy / danmaku` 全局段的收集、去重与产物输出（对照肥猫规范）。
+- 测试：新增 `test/strategy.test.ts`（画质识别、脚本抠接口、排序键、黑名单、脱敏）、`test/merge.test.ts`（全局段合并去重）；补充占位行剔除用例。
 
 ### 配置示例（`sources.yaml`）
 
@@ -79,6 +80,40 @@ options:
   blacklistNames: []       # 站名/key 黑名单关键词
   blacklistJarClasses: []   # jar/spider 类名黑名单
 ```
+
+## 二·补、肥猫源的规范参考（对照模板）
+
+上游源「肥猫」（站名 `🐼┃QQ频道：肥猫宝贝┃`）是这批源里结构最规范的一份，拆解其构建方式作为对照模板：
+
+**站点层：精简、语义化**
+
+- 每站只带必要字段：`key`（稳定短标识）、`name`（emoji 分组前缀）、`type`（3=csp）、`api`（`csp_<语义类名>`）；可选 `searchable / quickSearch / changeable / filterable`、`playerType`、`style`、`timeout`、`ext`。
+- 代理地址、解析参数、临时状态不塞进站点；脚本参数结构化进 `ext`（如 `site_urls / threadinfo / url_key / categories`）。
+- 爬虫类名语义化、不混淆（`Douban / YGP / Config / PanMarket / Alllive / Duopan`），站名与类名可对应。
+
+**命名分组：emoji 前缀做视觉归类**
+
+- 🐼 影视主站 / 预告 / 配置；🎮 游戏直播；⚡ 多盘聚合；网盘应用用 `ext.categories` 聚合网盘链接。
+
+**全局段：分层完整、职责单一**
+
+| 段 | 作用 |
+| --- | --- |
+| `spider` | jar 容器，`地址;md5;hash` 做 pin |
+| `parses` | 解析器独立列出，带 `type/url/ext.flag` 站点识别 |
+| `lives` | 直播源，含 `epg/ua/timeout/playerType` |
+| `rules` | 站点域名 + 正则去广告 / 去中断 |
+| `hosts` | 域名改写映射 |
+| `doh` | DNS 兜底，带 `ips` |
+| `headers` | 按 host 加请求头（如 UA） |
+| `proxy` | 走代理的域名清单 |
+| `ads` | 广告域名拦截清单 |
+| `danmaku` | 弹幕代理地址 |
+
+**对照本仓的差距与本次补齐**
+
+- 原先合并只收 `spider/parses/lives/flags/ads/rules/hosts/doh`，`headers / proxy / danmaku` 三个全局段在合并时被丢弃。本次已在 `src/merge.ts` 补齐：随源收集、按内容去重、写进各产物（`all/multi/分源单仓`）。
+- 站点字段暂不做白名单剥离：上游非标残留字段（如 `indexs/group/status/resource/click/ua` 等）保留，避免误删功能；后续如需要更干净的产物，可再加一个「字段白名单清洗」开关。
 
 ## 三、本次全量测活筛查结果（2026-12-13）
 

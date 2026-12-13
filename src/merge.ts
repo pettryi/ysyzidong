@@ -21,6 +21,9 @@ export interface MergedSections {
   rules: unknown[];
   hosts: unknown[];
   doh: unknown[];
+  headers: unknown[];
+  proxy: unknown[];
+  danmaku?: string;
   warnings: string[];
 }
 
@@ -69,6 +72,9 @@ export function mergeSections(repos: ResolvedRepo[], warnings: string[]): Merged
   const rules: unknown[] = [];
   const hosts: unknown[] = [];
   const doh: unknown[] = [];
+  const headers: unknown[] = [];
+  const proxy: unknown[] = [];
+  let danmaku: string | undefined;
 
   let spider = '';
   let logo: string | undefined;
@@ -117,6 +123,11 @@ export function mergeSections(repos: ResolvedRepo[], warnings: string[]): Merged
     if (Array.isArray(config.rules)) rules.push(...config.rules);
     if (Array.isArray(config.hosts)) hosts.push(...config.hosts);
     if (Array.isArray(config.doh)) doh.push(...config.doh);
+    if (Array.isArray(config.headers)) headers.push(...config.headers);
+    if (Array.isArray(config.proxy)) proxy.push(...config.proxy);
+    if (!danmaku && typeof config.danmaku === 'string' && config.danmaku.trim()) {
+      danmaku = config.danmaku.trim();
+    }
   }
 
   if (spiderSources.length > 1) {
@@ -138,6 +149,9 @@ export function mergeSections(repos: ResolvedRepo[], warnings: string[]): Merged
     }),
     hosts: dedupeKeepOrder(hosts, stringFp),
     doh: dedupeKeepOrder(doh, stringFp),
+    headers: dedupeKeepOrder(headers, stringFp),
+    proxy: dedupeKeepOrder(proxy, stringFp),
+    danmaku,
     warnings,
   };
 }
@@ -160,6 +174,9 @@ export function buildSingleConfig(
   if (sections.rules.length) config.rules = sections.rules;
   if (sections.hosts.length) config.hosts = sections.hosts;
   if (sections.doh.length) config.doh = sections.doh;
+  if (sections.headers.length) config.headers = sections.headers;
+  if (sections.proxy.length) config.proxy = sections.proxy;
+  if (sections.danmaku) config.danmaku = sections.danmaku;
   if (extra.name) config.__name = extra.name;
   if (extra.warningText) config.warningText = extra.warningText;
   return config;
