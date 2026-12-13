@@ -43,7 +43,7 @@
 - md5 pin：预收集 `url;md5;xxx`，统一/继承 pin；http 且无 pin 可选剔除（`jarDropHttpNoPin`，默认关）。本仓 `jargovern.ts` 已具备。
 - 死 jar 修复：拆 `classes.dex` 扫 `com/github/catvod/spider/*` 类名，找「可达 + 裸 https + dex 真带该类」的 jar 顶替；候选按被依赖次数 → 体积排序；代理地址与明文 http 不当替代品；找不到原样保留并记账。本仓 `jarfix.ts` 比 Python 的「类名黑名单直接剔除」更合理，**保留本仓口径**。
 - TLS：证书严格校验，失败按 host 降级一次并记入 TLS 审计；`HostState` 记账。保留。
-- **日志/名称脱敏**：原先成人站名原样进产物。本次新增 `adultNameMask`，代号非空时成人站名整体替换，真名不写进产物/报告。
+- **日志/名称脱敏**：新增 `adultNameMask`，代号非空时成人站名整体替换。**GitHub 公开发布默认留空（`''`），成人站按原始站名不变**，该开关仅在需要内部代号化时显式填写。
 - 指纹账本只存哈希前 20 位，不落源地址。保留。
 
 ## 二、本次迭代清单
@@ -75,7 +75,7 @@ options:
   allowEmptyResult: true
   mainTopN: 0              # 主订阅按 层级→延迟 排序后保留 N 站；0=不限
   qualityPoolMinSites: 3   # 达到站点数才出一档画质池
-  adultNameMask: ''        # 成人站脱敏代号，留空保留原样
+  adultNameMask: ''        # 成人站脱敏代号；GitHub 默认留空，保留原始站名
   blacklistNames: []       # 站名/key 黑名单关键词
   blacklistJarClasses: []   # jar/spider 类名黑名单
 ```
