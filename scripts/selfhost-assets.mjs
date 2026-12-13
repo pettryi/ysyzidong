@@ -13,7 +13,7 @@ import { join, extname } from 'node:path';
 
 const distDir = process.argv[2] ?? 'dist';
 const assetDir = join(distDir, 'assets');
-const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/yingshicang';
+const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/ysyzidong';
 const base = (process.env.GITHUB_PAGES_URL ?? `https://raw.githubusercontent.com/${repo}/gh-pages`).replace(/\/+$/, '');
 
 const ASSET_LIMIT = 2600;
@@ -42,7 +42,7 @@ if (targets.length === 0) {
 
 const docs = targets.map((file) => ({ file, json: JSON.parse(readFileSync(file, 'utf-8')) }));
 
-const isSelf = (url) => url.startsWith(base) || /pettryi\.github\.io\/yingshicang\/(assets|adult-assets)\//.test(url);
+const isSelf = (url) => url.startsWith(base) || /pettryi\.github\.io\/(?:yingshicang|ysyzidong)\/(assets|adult-assets)\//.test(url);
 const isHttp = (v) => typeof v === 'string' && /^https?:\/\//i.test(v.trim());
 
 /**

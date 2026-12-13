@@ -17,7 +17,7 @@ const jarDir = 'jar';
 const indexPath = join(jarDir, 'index.json');
 const assetDir = join(distDir, 'adult-assets');
 
-const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/yingshicang';
+const repo = process.env.GITHUB_REPOSITORY ?? 'pettryi/ysyzidong';
 const base = (process.env.GITHUB_PAGES_URL ?? `https://raw.githubusercontent.com/${repo}/gh-pages`).replace(/\/+$/, '');
 
 const adultPath = join(distDir, 'adult.json');

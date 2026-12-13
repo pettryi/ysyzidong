@@ -22,7 +22,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 
 const DEFAULT_SOURCES = [
-  'https://pettryi.github.io/yingshicang/all.json',
+  'https://pettryi.github.io/ysyzidong/all.json',
   'https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json',
 ];
 const SOURCES = (process.env.SOURCES ?? '')

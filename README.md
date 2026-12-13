@@ -76,14 +76,14 @@ npm run test           # 58 个单元测试（离线，不需要外网）
 2. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**。
 3. 编辑 `sources.yaml`，把示例源换成真实地址。
 4. 在 **Actions → 构建订阅源 → Run workflow** 手动触发一次。
-5. 拿到地址填进影视仓：`https://pettryi.github.io/yingshicang/multi.json`
+5. 拿到地址填进影视仓：`https://pettryi.github.io/ysyzidong/multi.json`
 
-之后每天北京时间 05:30 自动更新。产物发布到 GitHub Pages（`https://pettryi.github.io/yingshicang/`），健康账本自动提交回仓库用于缓存兜底。
+之后每天北京时间 05:30 自动更新。产物发布到 GitHub Pages（`https://pettryi.github.io/ysyzidong/`），健康账本自动提交回仓库用于缓存兜底。
 
 ## 四、录入源：sources.yaml
 
 ```yaml
-baseUrl: https://pettryi.github.io/yingshicang
+baseUrl: https://pettryi.github.io/ysyzidong
 outputDir: dist
 cacheDir: .cache
 
