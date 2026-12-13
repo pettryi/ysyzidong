@@ -98,7 +98,7 @@ options:
   jarCheck: true
   includeMerged: true    # 多仓里是否附带「全部合集」
   # 新增测活/分层旋钮（详见 docs/strategy.md）：
-  # probeKeywords / probeMinBody / allowEmptyResult / mainTopN / qualityPoolMinSites
+  # probeKeywords / probeMinBody / allowEmptyResult / mainTopN / dailyTopN / weeklyTopN
   # adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords
 
 sources:

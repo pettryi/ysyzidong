@@ -61,8 +61,10 @@ export interface AppOptions {
   allowEmptyResult: boolean;
   /** 主订阅按速度/类型排序后最多保留 N 站；0 = 不限 */
   mainTopN: number;
-  /** 画质池：达到该站点数才出一档；0 = 不建池 */
-  qualityPoolMinSites: number;
+  /** 每日精选：当日按 层级→速度 取前 N 站；0 = 不限 */
+  dailyTopN: number;
+  /** 每周高质量精选：准入过滤后按 稳定性→层级→速度→画质 取前 N 站；0 = 不限 */
+  weeklyTopN: number;
   /** 成人站名称脱敏代号；留空则保留站名原样 */
   adultNameMask: string;
   /** 站名黑名单（命中即从产物剔除） */
@@ -133,7 +135,8 @@ export const DEFAULT_OPTIONS: AppOptions = {
   badKeywords: [],
   allowEmptyResult: true,
   mainTopN: 0,
-  qualityPoolMinSites: 3,
+  dailyTopN: 60,
+  weeklyTopN: 60,
   adultNameMask: '',
   blacklistNames: [],
   blacklistJarClasses: [],

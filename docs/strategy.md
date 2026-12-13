@@ -9,7 +9,7 @@
 | 维度 | Python 仓（tvbox-subscribe） | TS 仓（本仓） | 结论 |
 | --- | --- | --- | --- |
 | 聚合 | 单仓/多仓递归展开，多仓里再带子仓 | 同左，循环引用不炸 | 两者一致 |
-| 分层产物 | 电视纯净版、TopN、全量、画质池、客户端版本、猫影视分组 | 多仓/全部合集/分源单仓/分类版(type)/直播/成人独立仓 | 本仓产物分层更全；**画质池原先缺失**，本次补齐 |
+| 分层产物 | 电视纯净版、TopN、全量、画质池、客户端版本、猫影视分组 | 多仓/全部合集/分源单仓/分类版(type)/直播/成人独立仓/每日精选/每周高质量精选 | 本仓产物分层更全；画质池证据保留为排序指标，产物改为每日/每周精选仓 |
 | 排序 | 按探测类型（vod>empty>spider）+ 延迟排序取 TopN | 原先保持源顺序 | **移植 Python 的排序键**（`rankKey`），主订阅按「内容层级 → 响应耗时」排序 |
 
 ### 2. 内容级测活：搜索 → 详情 → 取链 → 媒体探测
@@ -62,8 +62,9 @@
   - 深媒体校验：m3u8 逐级、TS 魔数 0x47、AES-128、RESOLUTION 收集；
   - 结果补 `latencyMs` / `probeKind` / `qualityTier` / `resolution`，导出 `rankKey`。
 - `src/normalize.ts`：剔除无任何可用接口的占位/分组行（无 api、无类名、无脚本引用）。
-- `src/build.ts`：黑名单前置剔除；主/全量按 `rankKey` 排序；`mainTopN` 截断；成人站名脱敏；按画质档出 `quality/<tier>.json` 画质池；状态补画质档统计。
-- `src/config.ts`：新增 `probeKeywords / probeMinBody / allowEmptyResult / mainTopN / qualityPoolMinSites / adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords`。
+- `src/build.ts`：黑名单前置剔除；主/全量按 `rankKey` 排序；`mainTopN` 截断；成人站名脱敏；出 `daily.json`（每日精选）与 `weekly.json`（每周高质量精选）；状态补精选仓统计。
+- `src/curate.ts`：精选挑选——每日按「层级→延迟」排序；每周先准入「存活且拿到真视频/媒体可达」，再按「稳定性→层级→延迟→画质」排序取 Top N。
+- `src/config.ts`：新增 `probeKeywords / probeMinBody / allowEmptyResult / mainTopN / dailyTopN / weeklyTopN / adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords`。
 - `src/merge.ts`：补齐 `headers / proxy / danmaku` 全局段的收集、去重与产物输出（对照肥猫规范）。
 - 测试：新增 `test/strategy.test.ts`（画质识别、脚本抠接口、排序键、黑名单、脱敏）、`test/merge.test.ts`（全局段合并去重）；补充占位行剔除用例。
 
@@ -75,7 +76,8 @@ options:
   probeMinBody: 20
   allowEmptyResult: true
   mainTopN: 0              # 主订阅按 层级→延迟 排序后保留 N 站；0=不限
-  qualityPoolMinSites: 3   # 达到站点数才出一档画质池
+  dailyTopN: 60            # 每日精选：当日按 层级→速度 取前 N 站
+  weeklyTopN: 60           # 每周高质量精选：准入后按 稳定性→层级→速度→画质 取前 N 站
   adultNameMask: ''        # 成人站脱敏代号；GitHub 默认留空，保留原始站名
   blacklistNames: []       # 站名/key 黑名单关键词
   blacklistJarClasses: []   # jar/spider 类名黑名单

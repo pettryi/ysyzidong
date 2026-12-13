@@ -20,7 +20,8 @@ import { createProbeContext, probeSites, rankKey, type ProbeResult } from './pro
 import { SiteLedger, shouldDrop } from './sitestate.js';
 import { governJars } from './jargovern.js';
 import { matchesBlacklist, maskAdultName } from './blacklist.js';
-import { QUALITY_RANK, type QualityTier } from './quality.js';
+import { dailyPick, weeklyPick } from './curate.js';
+import type { SiteStateRecord } from './sitestate.js';
 import {
   applyJarFix,
   jarFixTargets,
@@ -623,35 +624,45 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     );
   }
 
-  // —— 画质池：按测活/标注到的画质档分组，达到最小站点数才出池 ——
-  const qualityPools = new Map<QualityTier, SiteEntry[]>();
+  // —— 精选仓：每日 TopN（层级→速度）、每周高质量 TopN（稳定性→层级→速度→画质） ——
+  const ledgerByKey = new Map<string, SiteStateRecord | undefined>();
   for (const entry of fullSites) {
-    const r = probeResults.get(String(entry.site.key ?? ''));
-    const tier = r?.qualityTier;
-    if (!tier) continue;
-    const list = qualityPools.get(tier) ?? [];
-    list.push(entry);
-    qualityPools.set(tier, list);
+    const key = String(entry.site.key ?? '');
+    const fp = fingerprintByKey.get(key) ?? key;
+    ledgerByKey.set(key, ledger.get(fp));
   }
-  const qualityArtifacts: ArtifactEntry[] = [];
-  if (qualityPools.size > 0) ensureDir(join(distDir, 'quality'));
-  for (const [tier, list] of [...qualityPools.entries()].sort((a, b) => QUALITY_RANK[b[0]] - QUALITY_RANK[a[0]])) {
-    if (list.length < config.options.qualityPoolMinSites) continue;
-    const file = join(distDir, 'quality', `${tier}.json`);
-    atomicWrite(
-      file,
-      buildSingleConfig(list.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
-        warningText: sourceWarningText(`画质池 ${tier}`),
-      }),
-      expectSites,
-    );
-    qualityArtifacts.push({
-      name: `画质池 ${tier}`,
-      file,
-      url: publicUrl(baseUrl, `quality/${tier}.json`),
-      sites: list.length,
-    });
-  }
+  const dailyList = dailyPick(fullSites, probeResults, config.options.dailyTopN);
+  const weeklyList = weeklyPick(fullSites, probeResults, ledgerByKey, config.options.weeklyTopN);
+
+  const curatedArtifacts: ArtifactEntry[] = [];
+  const dailyFile = join(distDir, 'daily.json');
+  atomicWrite(
+    dailyFile,
+    buildSingleConfig(dailyList.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
+      warningText: sourceWarningText('每日60站精选'),
+    }),
+    expectSites,
+  );
+  curatedArtifacts.push({
+    name: '每日60站精选',
+    file: dailyFile,
+    url: publicUrl(baseUrl, 'daily.json'),
+    sites: dailyList.length,
+  });
+  const weeklyFile = join(distDir, 'weekly.json');
+  atomicWrite(
+    weeklyFile,
+    buildSingleConfig(weeklyList.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
+      warningText: sourceWarningText('每周60站高质量精选'),
+    }),
+    expectSites,
+  );
+  curatedArtifacts.push({
+    name: '每周60站高质量精选',
+    file: weeklyFile,
+    url: publicUrl(baseUrl, 'weekly.json'),
+    sites: weeklyList.length,
+  });
 
   const liveConfig = buildSingleConfig([], {
     ...globalSections,
@@ -680,7 +691,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   for (const artifact of groupArtifacts) multiUrls.push({ name: artifact.name, url: artifact.url });
   if (liveArtifact) multiUrls.push({ name: liveArtifact.name, url: liveArtifact.url });
   if (adultArtifact && config.options.adultIncludeInMulti) multiUrls.push({ name: adultArtifact.name, url: adultArtifact.url });
-  for (const q of qualityArtifacts) multiUrls.push({ name: q.name, url: q.url });
+  for (const c of curatedArtifacts) multiUrls.push({ name: c.name, url: c.url });
 
   if (multiUrls.length === 0) {
     multiUrls.push({ name: '全部合集', url: allArtifact.url });
@@ -741,7 +752,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     breaker: { tripped: false, previous: previousFull, current: fullSites.length, threshold: config.options.breakerDropRatio },
     tlsDowngraded: ctx.audit,
     adult: adultArtifact ? { file: 'adult.json', url: adultArtifact.url, count: adultSites.length } : null,
-    quality: qualityArtifacts.map((q) => ({ tier: q.name, url: q.url, count: q.sites })),
+    curated: curatedArtifacts.map((c) => ({ name: c.name, url: c.url, count: c.sites })),
     jars: {
       total: jarUrls.length,
       dead: jarHealth ? Array.from(jarHealth.values()).filter((j) => !j.ok).length : 0,

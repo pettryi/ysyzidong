@@ -37,6 +37,8 @@ options:
   probeMinBody: 20        # 有效响应体最小字节数，过短按无效
   allowEmptyResult: true  # 标准空结果（结构正常、列表为空）视为存活
   mainTopN: 0             # 主订阅按 内容层级→延迟 排序后保留 N 站；0=不限
+  dailyTopN: 60           # 每日精选：当日按 层级→速度 取前 N 站
+  weeklyTopN: 60          # 每周高质量精选：准入过滤后按 稳定性→层级→速度→画质 取前 N 站
   adultNameMask: ''       # 成人站站名脱敏代号，留空保留原样
   blacklistNames: []      # 站名/key 黑名单关键词，命中即剔除
   blacklistJarClasses: [] # jar/spider 类名黑名单，命中即剔除

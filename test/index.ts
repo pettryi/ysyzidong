@@ -8,3 +8,4 @@ import './probe.test';
 import './jarfix.test';
 import './strategy.test';
 import './merge.test';
+import './curate.test';
