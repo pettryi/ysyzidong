@@ -97,6 +97,9 @@ options:
   failOnError: false     # true 时任一源失败就让构建失败（CI 门禁用）
   jarCheck: true
   includeMerged: true    # 多仓里是否附带「全部合集」
+  # 新增测活/分层旋钮（详见 docs/strategy.md）：
+  # probeKeywords / probeMinBody / allowEmptyResult / mainTopN / qualityPoolMinSites
+  # adultNameMask / blacklistNames / blacklistJarClasses / invalidKeywords / badKeywords
 
 sources:
   - name: 某源A

@@ -117,6 +117,19 @@ export function cleanSite(raw: unknown, ctx: CleanContext): CleanResult<SiteConf
 
   if (!name && !api) return { item: null, reason: '缺少 name 和 api' };
 
+  // 占位/分组行：只有名字，没有任何可加载的接口或脚本引用（http api / csp·py·js 类名 / jar·ext 脚本），
+  // 客户端点开是空站，直接剔除，不进产物。
+  const extRef = site.ext;
+  const hasScriptRef =
+    (typeof extRef === 'string' && extRef.trim().length > 0) ||
+    (extRef && typeof extRef === 'object' && !Array.isArray(extRef));
+  const jarRef = typeof site.jar === 'string' && site.jar.trim().length > 0;
+  const apiIsClass = !isHttpUrl(api) && SPIDER_CLASS.test(api);
+  const apiIsScript = !isHttpUrl(api) && !apiIsClass && looksLikeRelativeAsset(api);
+  if (!isHttpUrl(api) && !apiIsClass && !apiIsScript && !hasScriptRef && !jarRef) {
+    return { item: null, reason: '无可用接口（占位/分组行）' };
+  }
+
   if (api && isHttpUrl(api)) {
     try {
       const host = new URL(api).hostname;

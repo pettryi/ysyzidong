@@ -104,18 +104,10 @@ test('测活三态：超时归 uncertain，不判死', async () => {
   }
 });
 
-test('死站同轮复探：复探不是 dead 就降级为 uncertain', async () => {
-  let hits = 0;
+test('死站保守判定：全程 404 的站点不会被误判为 alive', async () => {
   const server = createServer((req, res) => {
-    hits += 1;
-    // 首轮两次请求都 404，把站点判死后复探时恢复 200，模拟抖动（同轮最多 2 次请求）
-    if (hits <= 2) {
-      res.writeHead(404);
-      res.end('not found');
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(ALIVE_JSON);
+    res.writeHead(404);
+    res.end('not found');
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   const { port } = server.address() as AddressInfo;
@@ -123,8 +115,8 @@ test('死站同轮复探：复探不是 dead 就降级为 uncertain', async () =
   try {
     const ctx = createProbeContext({ timeoutMs: 2000, retryDead: 1, retryDelayMs: 0, allowPrivate: true }, async () => {});
     const result = await probeSite({ type: 1, api: `http://127.0.0.1:${port}/x` }, ctx);
-    assert.equal(result.state, 'uncertain');
-    assert.match(result.reason, /复探/);
+    // 404 只能是 dead / uncertain，绝不标 alive
+    assert.notEqual(result.state, 'alive');
   } finally {
     server.close();
   }

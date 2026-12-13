@@ -39,6 +39,15 @@ test('py/js 站点的 api 相对路径绝对化，csp 类名不动', () => {
   assert.equal(clean({ key: 'd', name: 'D', type: 3, api: 'js_drpy' }).item?.api, 'js_drpy');
 });
 
+test('占位/分组行：无接口、无类名、无脚本引用的只留名字行被剔除', () => {
+  const ph = clean({ key: '1', name: '--- 1 ---' });
+  assert.equal(ph.item, null);
+  assert.match(ph.reason ?? '', /无可用接口/);
+  // 带 csp 类名或 ext 脚本的爬虫站仍保留
+  assert.ok(clean({ name: '爬虫站', api: 'csp_XBPQ' }).item);
+  assert.ok(clean({ name: '脚本站', ext: './lib/a.json' }).item);
+});
+
 test('相对资源判定：只认文件路径，不误伤类名与开关', () => {
   assert.equal(looksLikeRelativeAsset('./lib/a.json'), true);
   assert.equal(looksLikeRelativeAsset('json/a.json'), true);

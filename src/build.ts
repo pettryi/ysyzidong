@@ -16,9 +16,11 @@ import type { ArtifactEntry, ReportData } from './report.js';
 import { buildPanel, buildReport } from './report.js';
 import { ensureDir, publicUrl, readJson, resetDir, writeJson, writeJsonAtomic, writeText } from './output.js';
 import { splitAdult, DEFAULT_ADULT_KEYWORDS } from './classify.js';
-import { createProbeContext, probeSites, type ProbeResult } from './probe.js';
+import { createProbeContext, probeSites, rankKey, type ProbeResult } from './probe.js';
 import { SiteLedger, shouldDrop } from './sitestate.js';
 import { governJars } from './jargovern.js';
+import { matchesBlacklist, maskAdultName } from './blacklist.js';
+import { QUALITY_RANK, type QualityTier } from './quality.js';
 import {
   applyJarFix,
   jarFixTargets,
@@ -251,9 +253,21 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   }));
   const governedSpider = jarGovern.spider ?? globalSections.spider;
 
+  // —— 黑名单剔除：站名 / jar 类名命中即不进任何产物 ——
+  const blacklisted = governedSites.filter((e) =>
+    matchesBlacklist(e.site, config.options.blacklistNames, config.options.blacklistJarClasses),
+  );
+  if (blacklisted.length > 0) {
+    warnings.push(`按黑名单剔除 ${blacklisted.length} 个站点`);
+    log(`  黑名单剔除 ${blacklisted.length} 个站点`);
+  }
+  const keptSites = governedSites.filter(
+    (e) => !matchesBlacklist(e.site, config.options.blacklistNames, config.options.blacklistJarClasses),
+  );
+
   // —— 成人站分流 ——
   const adultKeywords = config.options.adultKeywords.length > 0 ? config.options.adultKeywords : DEFAULT_ADULT_KEYWORDS;
-  const split = splitAdult(governedSites, adultKeywords);
+  const split = splitAdult(keptSites, adultKeywords);
   if (split.adult.length > 0) {
     log(`  识别到 ${split.adult.length} 个成人站，单独出仓`);
   }
@@ -274,6 +288,11 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     retryDelayMs: config.options.probeRetryDelayMs,
     tlsDowngrade: config.options.tlsDowngrade,
     allowPrivate: config.options.allowPrivate,
+    keywords: config.options.probeKeywords,
+    minBody: config.options.probeMinBody,
+    invalidKeywords: config.options.invalidKeywords,
+    badKeywords: config.options.badKeywords,
+    allowEmptyResult: config.options.allowEmptyResult,
   });
 
   let probed = 0;
@@ -308,9 +327,26 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     return !shouldDrop(result.state, ledger.get(fp), scope);
   };
 
-  const mainSites = split.normal.filter((entry) => keep(entry, 'main'));
-  const fullSites = split.normal.filter((entry) => keep(entry, 'full'));
+  const byRank = (a: SiteEntry, b: SiteEntry): number => {
+    const ra = probeResults.get(String(a.site.key ?? ''));
+    const rb = probeResults.get(String(b.site.key ?? ''));
+    const ka = rankKey(ra ?? { probeKind: 'fail', latencyMs: 0 });
+    const kb = rankKey(rb ?? { probeKind: 'fail', latencyMs: 0 });
+    return ka[0] - kb[0] || ka[1] - kb[1];
+  };
+
+  let mainSites = split.normal.filter((entry) => keep(entry, 'main'));
+  const fullSites = split.normal.filter((entry) => keep(entry, 'full')).sort(byRank);
   const adultSites = split.adult.filter((entry) => keep(entry, 'full'));
+
+  // 主订阅：按「内容层级 → 响应耗时」排序，取 Top N（0 = 不限），快速线路优先
+  mainSites = mainSites.sort(byRank);
+  if (config.options.mainTopN > 0) mainSites = mainSites.slice(0, config.options.mainTopN);
+
+  // 成人站名脱敏：代号非空时，真实站名不写进产物
+  if (config.options.adultNameMask) {
+    for (const entry of adultSites) maskAdultName(entry.site, config.options.adultNameMask);
+  }
 
   const livenessStats = (() => {
     const values = Array.from(probeResults.values());
@@ -324,6 +360,10 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
       reconstructed: values.filter((r) => Boolean(r.reconstructed)).length,
       mediaOk: values.filter((r) => r.media === 'ok').length,
       mediaFail: values.filter((r) => r.media === 'fail').length,
+      qualityTiers: values.reduce<Record<string, number>>((acc, r) => {
+        if (r.qualityTier) acc[r.qualityTier] = (acc[r.qualityTier] ?? 0) + 1;
+        return acc;
+      }, {}),
     };
   })();
 
@@ -583,6 +623,36 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     );
   }
 
+  // —— 画质池：按测活/标注到的画质档分组，达到最小站点数才出池 ——
+  const qualityPools = new Map<QualityTier, SiteEntry[]>();
+  for (const entry of fullSites) {
+    const r = probeResults.get(String(entry.site.key ?? ''));
+    const tier = r?.qualityTier;
+    if (!tier) continue;
+    const list = qualityPools.get(tier) ?? [];
+    list.push(entry);
+    qualityPools.set(tier, list);
+  }
+  const qualityArtifacts: ArtifactEntry[] = [];
+  if (qualityPools.size > 0) ensureDir(join(distDir, 'quality'));
+  for (const [tier, list] of [...qualityPools.entries()].sort((a, b) => QUALITY_RANK[b[0]] - QUALITY_RANK[a[0]])) {
+    if (list.length < config.options.qualityPoolMinSites) continue;
+    const file = join(distDir, 'quality', `${tier}.json`);
+    atomicWrite(
+      file,
+      buildSingleConfig(list.map((e) => e.site), { ...globalSections, spider: governedSpider }, {
+        warningText: sourceWarningText(`画质池 ${tier}`),
+      }),
+      expectSites,
+    );
+    qualityArtifacts.push({
+      name: `画质池 ${tier}`,
+      file,
+      url: publicUrl(baseUrl, `quality/${tier}.json`),
+      sites: list.length,
+    });
+  }
+
   const liveConfig = buildSingleConfig([], {
     ...globalSections,
     spider: governedSpider,
@@ -610,6 +680,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
   for (const artifact of groupArtifacts) multiUrls.push({ name: artifact.name, url: artifact.url });
   if (liveArtifact) multiUrls.push({ name: liveArtifact.name, url: liveArtifact.url });
   if (adultArtifact && config.options.adultIncludeInMulti) multiUrls.push({ name: adultArtifact.name, url: adultArtifact.url });
+  for (const q of qualityArtifacts) multiUrls.push({ name: q.name, url: q.url });
 
   if (multiUrls.length === 0) {
     multiUrls.push({ name: '全部合集', url: allArtifact.url });
@@ -670,6 +741,7 @@ export async function build(options: BuildOptions = {}): Promise<BuildResult> {
     breaker: { tripped: false, previous: previousFull, current: fullSites.length, threshold: config.options.breakerDropRatio },
     tlsDowngraded: ctx.audit,
     adult: adultArtifact ? { file: 'adult.json', url: adultArtifact.url, count: adultSites.length } : null,
+    quality: qualityArtifacts.map((q) => ({ tier: q.name, url: q.url, count: q.sites })),
     jars: {
       total: jarUrls.length,
       dead: jarHealth ? Array.from(jarHealth.values()).filter((j) => !j.ok).length : 0,

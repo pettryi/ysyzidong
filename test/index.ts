@@ -6,3 +6,4 @@ import './build.test';
 import './liveness.test';
 import './probe.test';
 import './jarfix.test';
+import './strategy.test';

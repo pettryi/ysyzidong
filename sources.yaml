@@ -33,6 +33,13 @@ options:
   probeDepth: basic       # basic=验接口能不能出数据；full=再走 搜索→详情→取链→媒体探测
   probeRetryDead: 1       # 判死后同轮复探次数
   tlsDowngrade: true      # 证书严格校验，失败时按 host 降级一次并记入 TLS 审计
+  probeKeywords: [电影, 热门, 新片]   # 换词搜索兜底，单一词恰好空结果不误杀
+  probeMinBody: 20        # 有效响应体最小字节数，过短按无效
+  allowEmptyResult: true  # 标准空结果（结构正常、列表为空）视为存活
+  mainTopN: 0             # 主订阅按 内容层级→延迟 排序后保留 N 站；0=不限
+  adultNameMask: ''       # 成人站站名脱敏代号，留空保留原样
+  blacklistNames: []      # 站名/key 黑名单关键词，命中即剔除
+  blacklistJarClasses: [] # jar/spider 类名黑名单，命中即剔除
 
   # —— 失败衰减：连续不达标就退订阅，任一日活过来立刻回捞 ——
   decayWatchDays: 3       # 连续 3 天不达标 → watch（退主订阅，留全量）
@@ -83,19 +90,6 @@ sources:
     urls:
       - https://szyyds.cn/tv/x.json
     priority: 7
-
-  - name: 饭太硬
-    urls:
-      - http://www.饭太硬.net/tv
-      - http://www.饭太硬.cc/tv
-      - http://www.饭太硬.xyz/tv
-    priority: 6
-
-  - name: 讴歌
-    urls:
-      - http://tv.nxog.top/m/
-      - https://欧歌.v.nxog.top/m/
-    priority: 5
 
   - name: 4K小盒子
     urls:

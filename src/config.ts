@@ -49,6 +49,26 @@ export interface AppOptions {
   probeRetryDead: number;
   probeRetryDelayMs: number;
   tlsDowngrade: boolean;
+  /** 搜索兜底关键词：换词再判，避免单一词恰好空结果误杀 */
+  probeKeywords: string[];
+  /** 有效响应体最小长度（字节） */
+  probeMinBody: number;
+  /** 命中即判错误页的特征词 */
+  invalidKeywords: string[];
+  /** 命中即视为异常响应的关键词 */
+  badKeywords: string[];
+  /** 标准空结果（结构正常、列表为空）是否视为存活 */
+  allowEmptyResult: boolean;
+  /** 主订阅按速度/类型排序后最多保留 N 站；0 = 不限 */
+  mainTopN: number;
+  /** 画质池：达到该站点数才出一档；0 = 不建池 */
+  qualityPoolMinSites: number;
+  /** 成人站名称脱敏代号；留空则保留站名原样 */
+  adultNameMask: string;
+  /** 站名黑名单（命中即从产物剔除） */
+  blacklistNames: string[];
+  /** jar 类名黑名单（命中即剔除站点依赖的 jar） */
+  blacklistJarClasses: string[];
 
   // —— 失败记忆与衰减 ——
   decayWatchDays: number;
@@ -107,6 +127,16 @@ export const DEFAULT_OPTIONS: AppOptions = {
   probeRetryDead: 1,
   probeRetryDelayMs: 800,
   tlsDowngrade: true,
+  probeKeywords: ['电影', '热门', '新片'],
+  probeMinBody: 20,
+  invalidKeywords: [],
+  badKeywords: [],
+  allowEmptyResult: true,
+  mainTopN: 0,
+  qualityPoolMinSites: 3,
+  adultNameMask: '',
+  blacklistNames: [],
+  blacklistJarClasses: [],
 
   decayWatchDays: 3,
   decayOutDays: 7,
