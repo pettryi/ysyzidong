@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T06:05:28.874Z",
+  "generatedAt": "2026-12-15T05:56:51.281Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
@@ -863,6 +863,20 @@
       "fetchedAt": "2026-12-14T06:05:28.564Z"
     },
     {
+      "original": "https://pettryi.github.io/yingshicang/jar/svip-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "file": "svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "md5": "91eb942e44d1154447df4f91ed714488",
+      "sha256": "4b7f62d48b5c295112c1dbacb8a3a2d152893e219a03d93c26806d40d5afa3cf",
+      "bytes": 1937792,
+      "sites": 3,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-15T05:56:40.444Z"
+    },
+    {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/pg.jar",
       "aliases": [],
       "file": "pg-577b3576.jar",
@@ -1096,6 +1110,20 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-14T06:05:28.765Z"
+    },
+    {
+      "original": "https://pettryi.github.io/yingshicang/jar/pg-dffec63f-dffec63f-dffec63f-dffec63f.jar",
+      "file": "pg-dffec63f-dffec63f-dffec63f-dffec63f-dffec63f.jar",
+      "md5": "dffec63fb83a2b31b8606bd4bf6bead9",
+      "sha256": "0e622ce7b053bedfd476705c2883b608344117c6beac9b3e0dfbea3868c17e2b",
+      "bytes": 2684075,
+      "sites": 2,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-15T05:56:40.551Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/Aoki.jar",
@@ -1626,6 +1654,20 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-14T06:05:28.873Z"
+    },
+    {
+      "original": "https://pettryi.github.io/yingshicang/jar/182-4b13c299-4b13c299-4b13c299-4b13c299.jar",
+      "file": "182-4b13c299-4b13c299-4b13c299-4b13c299-4b13c299.jar",
+      "md5": "4b13c299ed9dfca65bc775507a7d0118",
+      "sha256": "ce3946ee288b5f674c862d7ad7f7ac37d643c86c4f5aa147edf959f62629dc99",
+      "bytes": 461739,
+      "sites": 1,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-15T05:56:40.591Z"
     }
   ],
   "failed": [
@@ -1766,7 +1808,7 @@
       "sources": [
         "adult"
       ],
-      "failedAt": "2026-12-12T05:52:18.734Z"
+      "failedAt": "2026-12-15T05:56:51.281Z"
     },
     {
       "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/XYQ.jar",
