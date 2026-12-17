@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T04:55:44.572Z",
+  "generatedAt": "2026-12-17T04:57:32.311Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
@@ -605,6 +605,20 @@
       "fetchedAt": "2026-12-11T10:54:41.635Z"
     },
     {
+      "original": "https://pettryi.github.io/yingshicang/jar/pg-6521c398.jar",
+      "file": "pg-6521c398-6521c398.jar",
+      "md5": "6521c39896e592d7c96c65b620e6cf1f",
+      "sha256": "a846d4cce11f8efae1e96470d85e6cf2b7c05b69b07b0b28000369262401d699",
+      "bytes": 4723401,
+      "sites": 10,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-12T05:52:08.673Z"
+    },
+    {
       "original": "https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/xbpq.jar",
       "file": "xbpq-19eb103c.jar",
       "md5": "19eb103c421f76b9a3b8a1c8fcdcbc38",
@@ -631,20 +645,6 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-11T10:54:57.135Z"
-    },
-    {
-      "original": "https://pettryi.github.io/yingshicang/jar/pg-6521c398.jar",
-      "file": "pg-6521c398-6521c398.jar",
-      "md5": "6521c39896e592d7c96c65b620e6cf1f",
-      "sha256": "a846d4cce11f8efae1e96470d85e6cf2b7c05b69b07b0b28000369262401d699",
-      "bytes": 4723401,
-      "sites": 8,
-      "sources": [
-        "adult"
-      ],
-      "pin": "",
-      "via": "direct",
-      "fetchedAt": "2026-12-12T05:52:08.673Z"
     },
     {
       "original": "https://raw.liucn.cc/box/libs/jar/XYQH.jar",
@@ -1152,6 +1152,20 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-16T04:55:44.438Z"
+    },
+    {
+      "original": "https://pettryi.github.io/yingshicang/jar/svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "file": "svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "md5": "91eb942e44d1154447df4f91ed714488",
+      "sha256": "4b7f62d48b5c295112c1dbacb8a3a2d152893e219a03d93c26806d40d5afa3cf",
+      "bytes": 1937792,
+      "sites": 2,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-17T04:57:32.194Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/Aoki.jar",
@@ -1841,7 +1855,7 @@
       "sources": [
         "adult"
       ],
-      "failedAt": "2026-12-13T06:23:36.379Z"
+      "failedAt": "2026-12-17T04:57:32.311Z"
     },
     {
       "original": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar",
