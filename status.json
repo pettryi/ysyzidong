@@ -1,0 +1,1208 @@
+{
+  "generatedAt": "2026-12-18T22:35:56.188Z",
+  "baseUrl": "https://pettryi.github.io/ysyzidong",
+  "baseUrlSource": "GITHUB_PAGES_URL",
+  "totals": {
+    "sources": 10,
+    "okSources": 10,
+    "sites": 501,
+    "fullSites": 3770,
+    "adultSites": 20,
+    "rawSites": 8027
+  },
+  "liveness": {
+    "probed": 3887,
+    "alive": 515,
+    "dead": 359,
+    "uncertain": 3013,
+    "empty": 9,
+    "unresolved": 552,
+    "reconstructed": 325,
+    "mediaOk": 37,
+    "mediaFail": 74,
+    "confidence": {
+      "verified": 37,
+      "usable": 469,
+      "low": 9,
+      "unverified": 3372
+    },
+    "qualityTiers": {
+      "4k": 14,
+      "1080p": 15,
+      "sd": 3,
+      "720p": 13
+    }
+  },
+  "decay": {
+    "tracked": 4019,
+    "watch": 266,
+    "out": 44,
+    "recovered": 0,
+    "dead": 325
+  },
+  "breaker": {
+    "tripped": false,
+    "previous": 3734,
+    "current": 3770,
+    "threshold": 0.2
+  },
+  "tlsDowngraded": [
+    {
+      "host": "v.rbotv.cn",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: v.rbotv.cn. is not in the cert'...",
+      "at": "2026-12-18T22:08:47.717Z"
+    },
+    {
+      "host": "www.feisuzyapi.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:09:07.320Z"
+    },
+    {
+      "host": "www.putaojuchang.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:09:11.000Z"
+    },
+    {
+      "host": "mk1080.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: mk1080.top. is not in the cert'...",
+      "at": "2026-12-18T22:09:26.104Z"
+    },
+    {
+      "host": "www.freeok.vip",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: www.freeok.vip. is not in the c...",
+      "at": "2026-12-18T22:09:31.210Z"
+    },
+    {
+      "host": "api2.rinhome.com",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:10:01.703Z"
+    },
+    {
+      "host": "www.hktvyun.com",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: www.hktvyun.com. is not in the ...",
+      "at": "2026-12-18T22:10:01.932Z"
+    },
+    {
+      "host": "xhztv.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: xhztv.top. is not in the cert's...",
+      "at": "2026-12-18T22:10:02.196Z"
+    },
+    {
+      "host": "xhztv.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: xhztv.top. is not in the cert's...",
+      "at": "2026-12-18T22:10:02.774Z"
+    },
+    {
+      "host": "xhztv.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: xhztv.top. is not in the cert's...",
+      "at": "2026-12-18T22:10:02.819Z"
+    },
+    {
+      "host": "154.37.220.65",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: IP: 154.37.220.65 is not in the cert'...",
+      "at": "2026-12-18T22:10:12.342Z"
+    },
+    {
+      "host": "v.cute6.cn",
+      "error": "DEPTH_ZERO_SELF_SIGNED_CERT self-signed certificate",
+      "at": "2026-12-18T22:10:56.744Z"
+    },
+    {
+      "host": "107.173.211.148",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: IP: 107.173.211.148 is not in the cer...",
+      "at": "2026-12-18T22:11:57.104Z"
+    },
+    {
+      "host": "www.80yy3.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:12:06.696Z"
+    },
+    {
+      "host": "huohu.yihn.cc",
+      "error": "DEPTH_ZERO_SELF_SIGNED_CERT self-signed certificate",
+      "at": "2026-12-18T22:12:44.029Z"
+    },
+    {
+      "host": "appp.dsx.ac",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:12:51.275Z"
+    },
+    {
+      "host": "www.mochadj.com",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: www.mochadj.com. is not in the ...",
+      "at": "2026-12-18T22:13:00.380Z"
+    },
+    {
+      "host": "www.3ayy.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:13:02.070Z"
+    },
+    {
+      "host": "www.xingchenwu.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:13:17.069Z"
+    },
+    {
+      "host": "www.bttt11.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:14:14.833Z"
+    },
+    {
+      "host": "www.ppxdm.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:14:15.751Z"
+    },
+    {
+      "host": "ys.sxtv.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: ys.sxtv.top. is not in the cert...",
+      "at": "2026-12-18T22:14:21.452Z"
+    },
+    {
+      "host": "yoyys.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:14:26.190Z"
+    },
+    {
+      "host": "5744422763.channelpl.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:14:26.656Z"
+    },
+    {
+      "host": "www.857yhdm.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:14:43.531Z"
+    },
+    {
+      "host": "www.qupanshe.com",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:15:48.275Z"
+    },
+    {
+      "host": "xn--b99b-wn6lw489o.v.nxog.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: xn--b99b-wn6lw489o.v.nxog.top. ...",
+      "at": "2026-12-18T22:16:35.573Z"
+    },
+    {
+      "host": "ds3xy2yunsa.xyz",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: ds3xy2yunsa.xyz. is not in the ...",
+      "at": "2026-12-18T22:16:37.906Z"
+    },
+    {
+      "host": "caiji.kczyapi.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:18:42.141Z"
+    },
+    {
+      "host": "120.53.102.254",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:18:58.012Z"
+    },
+    {
+      "host": "m.u77.net",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: m.u77.net. is not in the cert's...",
+      "at": "2026-12-18T22:19:45.417Z"
+    },
+    {
+      "host": "xn--p3t555g.xn--qoqw77q.top",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: xn--p3t555g.xn--qoqw77q.top. is...",
+      "at": "2026-12-18T22:19:51.269Z"
+    },
+    {
+      "host": "vip1280.net",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:20:04.212Z"
+    },
+    {
+      "host": "nhsyy.com",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:20:14.506Z"
+    },
+    {
+      "host": "haiwaikan.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:22:00.604Z"
+    },
+    {
+      "host": "lbapiby.com",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:27:21.600Z"
+    },
+    {
+      "host": "apittzy.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:27:36.628Z"
+    },
+    {
+      "host": "xydm.baicai.buzz",
+      "error": "DEPTH_ZERO_SELF_SIGNED_CERT self-signed certificate",
+      "at": "2026-12-18T22:28:36.672Z"
+    },
+    {
+      "host": "www.javsee.men",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:28:50.171Z"
+    },
+    {
+      "host": "api.kdapi.info",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: api.kdapi.info. is not in the c...",
+      "at": "2026-12-18T22:28:58.746Z"
+    },
+    {
+      "host": "yydf.kele.plus",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Cert does not contain a DNS name",
+      "at": "2026-12-18T22:29:03.333Z"
+    },
+    {
+      "host": "www.guangbomi.com",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:29:18.667Z"
+    },
+    {
+      "host": "zy.ataoju.com",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: zy.ataoju.com. is not in the ce...",
+      "at": "2026-12-18T22:30:17.530Z"
+    },
+    {
+      "host": "lehootv.com",
+      "error": "ERR_TLS_CERT_ALTNAME_INVALID Hostname/IP does not match certificate's altnames: Host: lehootv.com. is not in the cert...",
+      "at": "2026-12-18T22:30:19.593Z"
+    },
+    {
+      "host": "tomziyuan.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:30:20.993Z"
+    },
+    {
+      "host": "www.feisuzy.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:30:31.257Z"
+    },
+    {
+      "host": "www.inmi.app",
+      "error": "CERT_HAS_EXPIRED certificate has expired",
+      "at": "2026-12-18T22:30:38.651Z"
+    },
+    {
+      "host": "sc1080.top",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:30:44.812Z"
+    },
+    {
+      "host": "www.caoliuzy.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:32:02.447Z"
+    },
+    {
+      "host": "api.haiwaikan.com",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:32:07.322Z"
+    },
+    {
+      "host": "www.siwazyw.cc",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:32:09.804Z"
+    },
+    {
+      "host": "siwazyw.cc",
+      "error": "UNABLE_TO_GET_ISSUER_CERT_LOCALLY unable to get local issuer certificate",
+      "at": "2026-12-18T22:33:14.911Z"
+    }
+  ],
+  "adult": {
+    "file": "adult.json",
+    "url": "https://pettryi.github.io/ysyzidong/adult.json",
+    "count": 20
+  },
+  "curated": [
+    {
+      "name": "每日60站精选",
+      "url": "https://pettryi.github.io/ysyzidong/daily.json",
+      "count": 60
+    },
+    {
+      "name": "每周60站高质量精选",
+      "url": "https://pettryi.github.io/ysyzidong/weekly.json",
+      "count": 60
+    }
+  ],
+  "jars": {
+    "total": 150,
+    "dead": 15,
+    "pinned": 1,
+    "dropped": 0,
+    "fix": {
+      "enabled": true,
+      "replaced": 459,
+      "unresolved": 69,
+      "alive": 101,
+      "dead": 46,
+      "indexKnown": 178,
+      "fetched": 93
+    },
+    "fixedSites": 459,
+    "fixedSamples": [
+      {
+        "name": "📚小学┃课堂",
+        "api": "csp_Bili",
+        "cls": "Bili",
+        "from": "https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
+        "to": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+      },
+      {
+        "name": "📚高中┃课堂",
+        "api": "csp_Bili",
+        "cls": "Bili",
+        "from": "https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
+        "to": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+      },
+      {
+        "name": "應用商店",
+        "api": "csp_Market",
+        "cls": "Market",
+        "from": "https://jihulab.com/yydfys/yydf/-/raw/fm.jar",
+        "to": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+      },
+      {
+        "name": "LIBVIO",
+        "api": "csp_xBPQ",
+        "cls": "xBPQ",
+        "from": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar",
+        "to": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+      },
+      {
+        "name": "banan",
+        "api": "csp_xBPQ",
+        "cls": "xBPQ",
+        "from": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar",
+        "to": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+      },
+      {
+        "name": "📚少儿┃教育",
+        "api": "csp_Bili",
+        "cls": "Bili",
+        "from": "https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
+        "to": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/jar/pg.jar"
+      },
+      {
+        "name": "天天直播",
+        "api": "csp_xBPQ",
+        "cls": "xBPQ",
+        "from": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar",
+        "to": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+      },
+      {
+        "name": "性欲轮回",
+        "api": "csp_xBPQ",
+        "cls": "xBPQ",
+        "from": "https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar",
+        "to": "https://raw.githubusercontent.com/yw88075/tvbox/main/HeChengChaXiu.jar"
+      }
+    ]
+  },
+  "mirrors": [
+    {
+      "artifact": "multi",
+      "path": "multi.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 111
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 701
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/multi.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 506
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "all",
+      "path": "all.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 126
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 631
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/all.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 448
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "adult",
+      "path": "adult.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 91
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 547
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/adult.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 523
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "live",
+      "path": "live.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 108
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 636
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/live.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 418
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "肥猫",
+      "path": "site/src1-43f9.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src1-43f9.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 91
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src1-43f9.json",
+          "reachable": false,
+          "ms": 2741
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src1-43f9.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 348
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "王二小",
+      "path": "site/src2-3c06.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 123
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 601
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src2-3c06.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 401
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "老刘备",
+      "path": "site/src3-fe52.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 91
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1356
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src3-fe52.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 476
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "小马",
+      "path": "site/src4-9ba1.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 112
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 889
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src4-9ba1.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 413
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "4K小盒子",
+      "path": "site/4k-f529.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 98
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1198
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/4k-f529.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 436
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "小盒子单仓",
+      "path": "site/src6-5f61.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src6-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 130
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src6-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1244
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src6-5f61.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 357
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "拾光多仓",
+      "path": "site/src7-4135.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src7-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 113
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src7-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1226
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src7-4135.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 331
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "挺好分享多仓",
+      "path": "site/src8-79ff.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src8-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 111
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/src8-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1121
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/src8-79ff.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 389
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "tvbox-hub 精选",
+      "path": "site/tvbox-hub-7223.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 135
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 1053
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/tvbox-hub-7223.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 354
+        }
+      ],
+      "verified": false
+    },
+    {
+      "artifact": "ysc-config 多仓",
+      "path": "site/ysc-config-9512.json",
+      "channels": [
+        {
+          "name": "raw",
+          "url": "https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/ysc-config-9512.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 127
+        },
+        {
+          "name": "ghproxy",
+          "url": "https://ghproxy.net/https://raw.githubusercontent.com/pettryi/ysyzidong/main/site/ysc-config-9512.json",
+          "reachable": false,
+          "ms": 2773
+        },
+        {
+          "name": "jsdelivr",
+          "url": "https://cdn.jsdelivr.net/gh/pettryi/ysyzidong@main/site/ysc-config-9512.json",
+          "reachable": false,
+          "status": 404,
+          "ms": 448
+        }
+      ],
+      "verified": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "src1-43f9",
+      "name": "肥猫",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://6296.kstore.vip/facat.json",
+      "triedUrls": 3,
+      "error": null,
+      "repos": 1,
+      "sites": 40,
+      "spider": "https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800",
+      "elapsedMs": 927
+    },
+    {
+      "id": "src2-3c06",
+      "name": "王二小",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://d.kstore.dev/download/9280/wex.json",
+      "triedUrls": 3,
+      "error": null,
+      "repos": 1,
+      "sites": 97,
+      "spider": "http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg;md5;eccfaa9c5738fe1b4941586f8558416b",
+      "elapsedMs": 905
+    },
+    {
+      "id": "src3-fe52",
+      "name": "老刘备",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://raw.liucn.cc/box/m.json",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 1,
+      "sites": 234,
+      "spider": "https://raw.liucn.cc/box/fty.jar;md5;3d161697458ecbcd2651a749db761ba1",
+      "elapsedMs": 666
+    },
+    {
+      "id": "src4-9ba1",
+      "name": "小马",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://szyyds.cn/tv/x.json",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 1,
+      "sites": 62,
+      "spider": "https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c",
+      "elapsedMs": 3772
+    },
+    {
+      "id": "4k-f529",
+      "name": "4K小盒子",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "http://xhztv.top/4k.json",
+      "triedUrls": 2,
+      "error": null,
+      "repos": 1,
+      "sites": 53,
+      "spider": "https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt;md5;c3e8c08b4cd6f7fd0f868ea48dd42cb2",
+      "elapsedMs": 488
+    },
+    {
+      "id": "src6-5f61",
+      "name": "小盒子单仓",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "http://xhztv.top/xhz",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 1,
+      "sites": 54,
+      "spider": "http://xhztv.top/xhz/Yoursmile.jar;md5;69DADB9A99A618EA9E2F4E2B92968E41",
+      "elapsedMs": 676
+    },
+    {
+      "id": "src7-4135",
+      "name": "拾光多仓",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "http://xmbjm.fh4u.org/dc.txt",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 5,
+      "sites": 646,
+      "spider": "https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar",
+      "elapsedMs": 122711
+    },
+    {
+      "id": "src8-79ff",
+      "name": "挺好分享多仓",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "http://ztha.top/TVBox/GYCK.json",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 5,
+      "sites": 444,
+      "spider": "https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98c77f47cef45",
+      "elapsedMs": 104856
+    },
+    {
+      "id": "tvbox-hub-7223",
+      "name": "tvbox-hub 精选",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://guxia66898.github.io/tvbox-hub/dist/curated.json",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 44,
+      "sites": 4858,
+      "spider": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6",
+      "elapsedMs": 40123
+    },
+    {
+      "id": "ysc-config-9512",
+      "name": "ysc-config 多仓",
+      "ok": true,
+      "cached": false,
+      "usedUrl": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json",
+      "triedUrls": 1,
+      "error": null,
+      "repos": 16,
+      "sites": 1539,
+      "spider": "https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58‎",
+      "elapsedMs": 120371
+    }
+  ],
+  "artifacts": {
+    "multi": "https://pettryi.github.io/ysyzidong/multi.json",
+    "all": "https://pettryi.github.io/ysyzidong/all.json"
+  },
+  "warnings": [
+    "「老刘备」的直播源被丢弃：直播源地址不是 http(s)：./libs/tv/tvlive.txt",
+    "「老刘备」的直播源被丢弃：直播源地址不是 http(s)：./lib/tv/ipv6.m3u",
+    "「小马」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「小马」的ijk配置被丢弃：缺少 url",
+    "「小马」的ijk配置被丢弃：缺少 url",
+    "「4K小盒子」的直播源被丢弃：缺少 url",
+    "「4K小盒子」的ijk配置被丢弃：缺少 url",
+    "「4K小盒子」的ijk配置被丢弃：缺少 url",
+    "「小盒子单仓」的ijk配置被丢弃：缺少 url",
+    "「小盒子单仓」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓」展开耗时超过 120s，剩余 33 个子仓已跳过（可用 sourceBudgetMs 调大）",
+    "「拾光多仓」子仓解析失败 https://gh.jasonzeng.dev/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json：fetch failed",
+    "「拾光多仓」子仓解析失败 http://miqk.cc/小米/DEMO.json：fetch failed",
+    "「拾光多仓」子仓解析失败 https://bitbucket.org/xduo/duoapi/raw/master/xpg.json：HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta id=\"bb-bootstrap\" data-current-...",
+    "「拾光多仓」子仓解析失败 https://6492.kstore.space/xnf/xnf.json：HTTP 401 domain name is invalid",
+    "「拾光多仓」子仓解析失败 http://hb.小虎斑.site:25252/仅供测试：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「拾光多仓」子仓解析失败 https://9877.kstore.space/AnotherD/api.json：HTTP 404 ",
+    "「拾光多仓」子仓解析失败 http://肥猫.com：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「拾光多仓」子仓解析失败 https://欧歌.v.nxog.top/m/：fetch failed",
+    "「拾光多仓」子仓解析失败 https://乐哥.xyz/TV/Zy.json：fetch failed",
+    "「拾光多仓」子仓解析失败 http://tv.laohu.cool/tvbox.json：fetch failed",
+    "「拾光多仓」子仓解析失败 http://ok321.top/ok：fetch failed",
+    "「拾光多仓」子仓解析失败 http://74.120.175.78/JK/XYQTVBox/dj.json：fetch failed",
+    "「拾光多仓」子仓解析失败 http://fmys.top/fmys.json：HTTP 404 <!doctype html> <html> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-C...",
+    "「拾光多仓」子仓解析失败 https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json：无法解析为 JSON（前 120 字符：2423373433232458042c31ddf01c3004c2e334346f587e4d73fd83ae50487c1bce15d024062276a7ff73fa9c4454a810e62d32aa47a68aad7d2f1164）",
+    "「拾光多仓」子仓解析失败 http://tvbox.王二小放牛娃.top：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「拾光多仓」子仓解析失败 https://xn--8owq8u.com/tv/：fetch failed",
+    "「拾光多仓 / SVIP📚在线」的直播源被丢弃：直播源地址不是 http(s)：./FM.json",
+    "「拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / SVIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / SVIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / VIP📚在线」的直播源被丢弃：直播源地址不是 http(s)：./FM.json",
+    "「拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / VIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / VIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / Clun📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「拾光多仓 / Clun📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv_test.m3u",
+    "「拾光多仓 / Clun📚在线」的直播源被丢弃：缺少 url",
+    "「拾光多仓 / Clun📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / Clun📚在线」的ijk配置被丢弃：缺少 url",
+    "「拾光多仓 / 俊佬📚在线」的直播源被丢弃：缺少 url",
+    "多个源声明了不同的全局 spider，已按优先级取第一个：拾光多仓 / SVIP📚在线: https://raw.githubusercontent.com/xmbjm/svip/refs/heads/m... | 拾光多仓 / VIP📚在线: https://jiekou.netlify.app/svip.jar | 拾光多仓 / 动漫城📚在线: https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar | 拾光多仓 / Clun📚在线: https://clun.top/pg.jar | 拾光多仓 / 俊佬📚在线: http://home.jundie.top:81/jar/top98_1.jar",
+    "「挺好分享多仓」检测到循环引用，已跳过：http://home.jundie.top:81/top98.json",
+    "「挺好分享多仓」子仓解析失败 http://tv.nxog.top/m：HTTP 403 <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbi...",
+    "「挺好分享多仓」子仓解析失败 http://hb.小虎斑.site:25252/仅供测试：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「挺好分享多仓」子仓解析失败 https://raw.githubusercontent.com/leevi0709/one/main/jsm.json：HTTP 404 404: Not Found",
+    "「挺好分享多仓」子仓解析失败 https://github.moeyy.xyz/https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://git.acwing.com/lw0704/66/-/raw/master/jjzx.json：HTTP 403 <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbi...",
+    "「挺好分享多仓」子仓解析失败 https://git.acwing.com/lkq0379/zjys/-/raw/main/zjys.json：HTTP 403 <html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbi...",
+    "「挺好分享多仓」子仓解析失败 https://hb.xyyh.online/tvbox：fetch failed",
+    "「挺好分享多仓」子仓解析失败 http://www.mpanso.com/小米/DEMO.json：HTTP 404 <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4...",
+    "「挺好分享多仓」子仓解析失败 http://tvbox.王二小放牛娃.top：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「挺好分享多仓」子仓解析失败 https://9877.kstore.space/AnotherD/api.json：HTTP 404 ",
+    "「挺好分享多仓」子仓解析失败 http://我不是.摸鱼儿.com：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「挺好分享多仓」子仓解析失败 https://6492.kstore.space/xnf/xnf.json：HTTP 401 domain name is invalid",
+    "「挺好分享多仓」子仓解析失败 https://bitbucket.org/xduo/duoapi/raw/master/xpg.json：HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta id=\"bb-bootstrap\" data-current-...",
+    "「挺好分享多仓」子仓解析失败 http://fmys.top/fmys.json：HTTP 404 <!doctype html> <html> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-C...",
+    "「挺好分享多仓」子仓解析失败 https://4708.kstore.space/svip/svip.json：HTTP 401 domain name is invalid",
+    "「挺好分享多仓」子仓解析失败 http://mzjk.top/禁止贩卖：fetch failed",
+    "「挺好分享多仓」子仓解析失败 http://hucongrong.web3v.work/风水/fxz/fxz.json：无法解析为 JSON（前 120 字符：{\n// 每日一言 (随机显示欢迎语)\n\"dairyWords\": [{\n    \"name\": \"rating\",\n    \"request\": {\n     \"method\": \"GET\",\n     \"url\": {\n      \"r）",
+    "「挺好分享多仓」子仓解析失败 https://github.moeyy.xyz/https://raw.githubusercontent.com/liu673cn/box/main/m.json：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://chuanshuo.77blog.cn/tv.json：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://gitee.com/lukei7/lib/raw/Luck/%E8%87%AA%E5%BB%BA.json：HTTP 423 [session-70427485] Route error: The Repository has been blocked. see: https:/...",
+    "「挺好分享多仓」子仓解析失败 https://xn--8owq8u.com/tv/：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://zthaa.top/th/api.json：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://zthaa.top/thzx/th.json：fetch failed",
+    "「挺好分享多仓」子仓解析失败 https://gitee.com/yiwu369/6758/raw/master/%E9%9D%92%E9%BE%99/1.json：HTTP 423 [session-7a43808a] Route error: The Repository has been blocked. see: https:/...",
+    "「挺好分享多仓」子仓解析失败 http://www.饭太硬.cc/tv：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「挺好分享多仓」子仓解析失败 http://74.120.175.78/JK/XYQTVBox/dj.json：fetch failed",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./tv/thtv.txt",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./tv/MV.txt",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./lib/huyayqk.m3u",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./lib/douyuyqk.m3u",
+    "「挺好分享多仓 / 📛挺好分享」的直播源被丢弃：直播源地址不是 http(s)：./lib/yylunbo.m3u",
+    "「挺好分享多仓 / 🚀讴歌线路」的ijk配置被丢弃：缺少 url",
+    "「挺好分享多仓 / 🚀讴歌线路」的ijk配置被丢弃：缺少 url",
+    "「挺好分享多仓 / 🚀小马线路」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「挺好分享多仓 / 🚀小马线路」的ijk配置被丢弃：缺少 url",
+    "「挺好分享多仓 / 🚀小马线路」的ijk配置被丢弃：缺少 url",
+    "「挺好分享多仓 / 🚀俊佬在线」的直播源被丢弃：缺少 url",
+    "「挺好分享多仓 / 🚀高天流云」的直播源被丢弃：直播源地址不是 http(s)：./list.txt",
+    "多个源声明了不同的全局 spider，已按优先级取第一个：挺好分享多仓 / 📛挺好分享: https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98... | 挺好分享多仓 / 🚀讴歌线路: https://ncstatic-file.clewm.net/rsrc/2026/1122/22/d095937... | 挺好分享多仓 / 🚀小马线路: https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d... | 挺好分享多仓 / 🚀俊佬在线: http://home.jundie.top:81/jar/top98_1.jar | 挺好分享多仓 / 🚀高天流云: https://raw.githubusercontent.com/gaotianliuyun/gao/maste...",
+    "「tvbox-hub 精选」的子仓数量 147 超过单仓上限 60，只取前 60 个",
+    "「tvbox-hub 精选」子仓解析失败 https://raw.githubusercontent.com/hackyjso/TVbox/main/jzy.txt：无法解析为 JSON（前 120 字符：ÿØÿà\u0010JFIF\u0001\u0001\u0001\u0001ÿÛ„    \b \b \b\f\f\n\f\f\u0011\u0010\u000e\u000e\u0010\u0011\u001a\u0012\u0014\u0012\u0014\u0012\u001a'\u0018\u001d\u0018\u0018\u001d\u0018'#*\" \"*#>1++1>H<91++1>H<9\u0010\u0001\u0003\u0003\u0001\u0005\u0004 \u0005\u0006 \u0001\u0001\u0002\u0003\u0004\u0005\u0011\u0006 \u0012!1A\u0013\u0014Qa\u0010\"2Bq‘’#$T¡±\u0015\u0016RÁÑ）",
+    "「tvbox-hub 精选」子仓解析失败 https://play.iptv365.org/%E9%AA%9A%E9%9B%B6/api.json：HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta ...",
+    "「tvbox-hub 精选」子仓解析失败 https://play.iptv365.org/%E6%AC%A7%E6%AD%8C/api.json：HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta ...",
+    "「tvbox-hub 精选」子仓解析失败 https://chigua.eu.org：无法解析为 JSON（前 120 字符：SWKYkz1W**ewogICJsb2dvIjogImh0dHBzOi8vc3RvcmFnZS43eDI0Y2MuY29tL3N0b3JhZ2Utc2VydmVyL3ByZXNpZ25lZC9zczEvYTYtb25saW5lLWZpbG）",
+    "「tvbox-hub 精选」子仓解析失败 https://tv.xn--yhqu5zs87a.top：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 http://124.71.19.220/c/1：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://16151.kstore.space：无法解析为 JSON（前 120 字符：7oej1tRM**ewogICJsb2dvIjogImh0dHBzOi8vc3RvcmFnZS43eDI0Y2MuY29tL3N0b3JhZ2Utc2VydmVyL3ByZXNpZ25lZC9zczEvYTYtb25saW5lLWZpbG）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/xyq：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/dongli：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/lns：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/hjm：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/duo：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/zx：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选」子仓解析失败 https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json：无法解析为 JSON（前 120 字符：�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001�\u0000\u0000\u0001�\b\u0006\u0000\u0000\u0000\u0003�1?\u0000\u0000\u0000\u0001sRGB\u0000��\u001c�\u0000\u0000\u0000\u0004sBIT\b\b\b\b|\bd�\u0000\u0000 \u0000IDATx��I�e�u����Ϲ��/��l\u0019I�4�T�T\u0002<��\u0004f\u0001.�d�\u0003M<0\n K�ƖG��）",
+    "「tvbox-hub 精选」子仓解析失败 https://pastecode.dev/raw/7tvw3n7c/kuzis.json：HTTP 403 <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta ...",
+    "「tvbox-hub 精选」子仓解析失败 https://www.iyouhun.com/tv/nb：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「tvbox-hub 精选 / xyqonlinerule-XYQTVBox」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / xyqonlinerule-XYQTVBox」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / chitue-dongli聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / chitue-dongli聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / niubihu1-1号单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / niubihu1-1号单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / kimwang1978-OK单仓」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「tvbox-hub 精选 / kimwang1978-OK单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / kimwang1978-OK单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / qist-电视聚合」的直播源被丢弃：直播源地址不是 http(s)：./tv.txt",
+    "「tvbox-hub 精选 / 神仙接口【apkck.top】」的直播源被丢弃：直播源地址不是 http(s)：./lib/tv.txt",
+    "「tvbox-hub 精选 / 神仙接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 神仙接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / youhunwl-潇洒」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / youhunwl-潇洒」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 叙白讴歌支持弹幕」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 叙白讴歌支持弹幕」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 叙白茶杯狐支持弹幕」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 叙白茶杯狐支持弹幕」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 东篱接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 东篱接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 茄子接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 茄子接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / szyyds-x接口」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「tvbox-hub 精选 / szyyds-x接口」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / szyyds-x接口」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 宝盒接口」的解析配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 宝盒接口」的解析配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 宝盒接口」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 宝盒接口」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / ❤️影视1api|真六」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / ❤️影视1api|真六」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / ❤️影视1api|真六」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / ❤️蓝色影视备用1|真六」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv4.txt",
+    "「tvbox-hub 精选 / ❤️蓝色影视备用1|真六」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / ❤️蓝色影视备用1|真六」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 001.json」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 001.json」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 万顶影院」的直播源被丢弃：直播源地址不是 http(s)：aHR0cDovLzU1MC4zdmNuLndvcmsvanl0di5qc29u",
+    "「tvbox-hub 精选 / 哈基米」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 哈基米」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cluntop-box聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「tvbox-hub 精选 / cluntop-box聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv_test.m3u",
+    "「tvbox-hub 精选 / cluntop-box聚合」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cluntop-box聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cluntop-box聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 🚀5-Clun在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「tvbox-hub 精选 / 🚀5-Clun在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv_test.m3u",
+    "「tvbox-hub 精选 / 🚀5-Clun在线」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 🚀5-Clun在线」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 🚀5-Clun在线」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / youhunwl-毒盒」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / youhunwl-毒盒」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 心魔-yw」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 心魔-yw」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 心魔接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 心魔接口【apkck.top】」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / XYQ 接口【apkck.top】」的直播源被丢弃：直播源地址不是 http(s)：./list.txt",
+    "「tvbox-hub 精选 / XYQ 接口【apkck.top】」的直播源被丢弃：直播源地址不是 http(s)：./radio.txt",
+    "「tvbox-hub 精选 / XYQ 接口【apkck.top】」的直播源被丢弃：直播源地址不是 http(s)：./bili.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/deyzb.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/dxzb.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/omzb.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/hsck_gc.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/hsck_rh.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/sbjh.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/mdsp.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/rwcr.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：直播源地址不是 http(s)：./lib/party.m3u",
+    "「tvbox-hub 精选 / cluntop-fun聚合」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / qist-0825大仓」的直播源被丢弃：直播源地址不是 http(s)：./list.txt",
+    "「tvbox-hub 精选 / qist-0825大仓」的直播源被丢弃：直播源地址不是 http(s)：./yo21.txt",
+    "「tvbox-hub 精选 / jihulab-tvbox4431737」的直播源被丢弃：直播源地址不是 http(s)：./js/live.txt",
+    "「tvbox-hub 精选 / liu673cn-BOX单仓」的直播源被丢弃：直播源地址不是 http(s)：./libs/tv/tvlive.txt",
+    "「tvbox-hub 精选 / liu673cn-BOX单仓」的直播源被丢弃：直播源地址不是 http(s)：./lib/tv/ipv6.m3u",
+    "「tvbox-hub 精选 / liucn-m」的直播源被丢弃：直播源地址不是 http(s)：./libs/tv/tvlive.txt",
+    "「tvbox-hub 精选 / liucn-m」的直播源被丢弃：直播源地址不是 http(s)：./lib/tv/ipv6.m3u",
+    "「tvbox-hub 精选 / maoystv-000单仓」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / maoystv-000单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / maoystv-000单仓」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-1」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-1」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-1」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 🏄️业余线路」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / 🏄️业余线路」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / jyoketsu-tv聚合」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / jyoketsu-tv聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / jyoketsu-tv聚合」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cb-tvbox1」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cb-tvbox1」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / cb-tvbox1」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-vip」的直播源被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-vip」的ijk配置被丢弃：缺少 url",
+    "「tvbox-hub 精选 / Dong-learn9-vip」的ijk配置被丢弃：缺少 url",
+    "多个源声明了不同的全局 spider，已按优先级取第一个：tvbox-hub 精选 / xyqonlinerule-XYQTVBox: https://raw.githubusercontent.com/xyq254245/xyqonlinerule... | tvbox-hub 精选 / chitue-dongli聚合: https://raw.githubusercontent.com/chitue/dongliTV/main/ja... | tvbox-hub 精选 / niubihu1-1号单仓: https://s1.tuoguanyun.cn/autoupload/f/eix3x/20261216/XMmi... | tvbox-hub 精选 / kimwang1978-OK单仓: https://raw.githubusercontent.com/kimwang1978/tvbox/main/... | tvbox-hub 精选 / qist-电视聚合: https://raw.githubusercontent.com/qist/tvbox/master/jar/s... | tvbox-hub 精选 / Dong-learn9-2: https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/... | tvbox-hub 精选 / jigedos-1024: https://raw.githubusercontent.com/jigedos/1024/master/spi... | tvbox-hub 精选 / jsm.json: https://g.3344550.xyz/https://raw.githubusercontent.com/j... | tvbox-hub 精选 / 神仙接口【apkck.top】: http://xhztv.top/dc/%E7%A5%9E%E4%BB%99/sx.jar;md5;0840fd7... | tvbox-hub 精选 / youhunwl-潇洒: https://gh-proxy.com/https://raw.githubusercontent.com/yo... | tvbox-hub 精选 / 叙白讴歌支持弹幕: https://ncstatic-file.clewm.net/rsrc/2026/0801/00/359c600... | tvbox-hub 精选 / 叙白茶杯狐支持弹幕: https://ncstatic-file.clewm.net/rsrc/2026/0406/21/5b2f258... | tvbox-hub 精选 / 菜妮💜线路: http://liucn.cc/box/dc/lns/fty0501.jar;md5;ee702f5f6eca68... | tvbox-hub 精选 / 东篱接口【apkck.top】: https://g.blfrp.cn/https://raw.githubusercontent.com/chit... | tvbox-hub 精选 / 茄子接口【apkck.top】: http://118.89.172.248:8025/jar/tan.php | tvbox-hub 精选 / szyyds-x接口: https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d... | tvbox-hub 精选 / 宝盒接口: https://raw.giteeusercontent.com/KYSY1/dyy/raw/master/BH1... | tvbox-hub 精选 / ❤️影视1api|真六: http://127.0.0.1:9978/file/TVBoxOSC/本地仓/spider.jar | tvbox-hub 精选 / 001.json: https://d.kstore.dev/download/4127/Jar/分享者0.zip;md5;f2f74... | tvbox-hub 精选 / 万顶影院: http://550.3vcn.work/lib/fan.txt;md5;dc29a25f7393c2c3aa91... | tvbox-hub 精选 / 哈基米: https://mpimg.cn/down.php/ea7a1ae7d5b3a88329515f918385276... | tvbox-hub 精选 / 252035-FongMi接口: https://www.252035.xyz/z/custom_spider.jar;md5;4398996496... | tvbox-hub 精选 / cluntop-box聚合: https://raw.githubusercontent.com/cluntop/tvbox/main/pg.jar | tvbox-hub 精选 / 🚀5-Clun在线: https://clun.top/pg.jar | tvbox-hub 精选 / dxawi: https://files.zohopublic.com.cn/public/workdrive-public/d... | tvbox-hub 精选 / qirenzhidao-fongmi单仓: https://fm.t4tv.hz.cz/jar/custom_spider.jar;md5;6bf74e9b0... | tvbox-hub 精选 / 🚀6-FongMI线路: https://raw.githubusercontent.com//gaotianliuyun/gao/mast... | tvbox-hub 精选 / youhunwl-毒盒: https://gh-proxy.com/https://raw.githubusercontent.com/yo... | tvbox-hub 精选 / 心魔-yw: https://raw.githubusercontent.com/yw88075/tvbox/main/HeCh... | tvbox-hub 精选 / 心魔接口【apkck.top】: https://g.blfrp.cn/https://raw.githubusercontent.com/yw88... | tvbox-hub 精选 / XYQ 接口【apkck.top】: https://g.blfrp.cn/https://raw.githubusercontent.com/deba... | tvbox-hub 精选 / cluntop-fun聚合: https://raw.githubusercontent.com/cluntop/tvbox/main/pg.jar | tvbox-hub 精选 / qist-0825大仓: https://raw.githubusercontent.com/qist/tvbox/master/jar/p... | tvbox-hub 精选 / jihulab-tvbox4431737: https://jihulab.com/tvbox4431737/tvbox/-/raw/main/fty.jar... | tvbox-hub 精选 / liu673cn-BOX单仓: https://raw.githubusercontent.com/liu673cn/box/main/fty.j... | tvbox-hub 精选 / liucn-m: https://raw.liucn.cc/box/fty.jar;md5;3d161697458ecbcd2651... | tvbox-hub 精选 / maoystv-000单仓: https://gh-proxy.org/https://raw.githubusercontent.com/ma... | tvbox-hub 精选 / Dong-learn9-1: https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/... | tvbox-hub 精选 / 🏄️业余线路: https://files.zohopublic.com.cn/public/workdrive-public/d... | tvbox-hub 精选 / jyoketsu-tv聚合: http://8.210.220.114/jar/fan.txt | tvbox-hub 精选 / Dong-learn9-vip: https://raw.iqiq.io/zhanghong1983/TVBOXZY/main/JAR/Yoursm...",
+    "「ysc-config 多仓」展开耗时超过 120s，剩余 50 个子仓已跳过（可用 sourceBudgetMs 调大）",
+    "「ysc-config 多仓」子仓解析失败 https://gh.jasonzeng.dev/https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://miqk.cc/小米/DEMO.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 https://bitbucket.org/xduo/duoapi/raw/master/xpg.json：HTTP 404 <!DOCTYPE html> <html lang=\"en\"> <head> <meta id=\"bb-bootstrap\" data-current-...",
+    "「ysc-config 多仓」子仓解析失败 https://6492.kstore.space/xnf/xnf.json：HTTP 401 domain name is invalid",
+    "「ysc-config 多仓」子仓解析失败 http://hb.小虎斑.site:25252/仅供测试：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「ysc-config 多仓」子仓解析失败 https://9877.kstore.space/AnotherD/api.json：HTTP 404 ",
+    "「ysc-config 多仓」子仓解析失败 http://肥猫.com：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「ysc-config 多仓」子仓解析失败 https://欧歌.v.nxog.top/m/：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 https://乐哥.xyz/TV/Zy.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://tv.laohu.cool/tvbox.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://ok321.top/ok：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://74.120.175.78/JK/XYQTVBox/dj.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://fmys.top/fmys.json：HTTP 404 <!doctype html> <html> <head> <meta charset=\"utf-8\"> <meta http-equiv=\"X-UA-C...",
+    "「ysc-config 多仓」子仓解析失败 https://raw.githubusercontent.com/yoursmile66/TVBox/main/XC.json：无法解析为 JSON（前 120 字符：2423373433232458042c31ddf01c3004c2e334346f587e4d73fd83ae50487c1bce15d024062276a7ff73fa9c4454a810e62d32aa47a68aad7d2f1164）",
+    "「ysc-config 多仓」子仓解析失败 http://tvbox.王二小放牛娃.top：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「ysc-config 多仓」子仓解析失败 https://xn--8owq8u.com/tv/：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 http://2883.kstore.space/nzk/nzk0722.json：HTTP 401 domain name is invalid",
+    "「ysc-config 多仓」子仓解析失败 https://fmbox.cc：HTTP 403 <!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\">...",
+    "「ysc-config 多仓」子仓解析失败 https://龙伊.top：返回的是 HTML 页面而不是 JSON（源码可能被反爬拦截或需要验证）",
+    "「ysc-config 多仓」子仓解析失败 https://chuanshuo.77blog.cn/tv.json：fetch failed",
+    "「ysc-config 多仓」子仓解析失败 https://gh-proxy.com/raw.githubusercontent.com/leevi0709/one/main/jsm.json：HTTP 404 404: Not Found",
+    "「ysc-config 多仓」子仓解析失败 http://hucongrong.web3v.work/风水/fxz/fxz.json：无法解析为 JSON（前 120 字符：{\n// 每日一言 (随机显示欢迎语)\n\"dairyWords\": [{\n    \"name\": \"rating\",\n    \"request\": {\n     \"method\": \"GET\",\n     \"url\": {\n      \"r）",
+    "「ysc-config 多仓」子仓解析失败 https://gitee.com/lukei7/lib/raw/Luck/%E8%87%AA%E5%BB%BA.json：HTTP 423 [session-6844c1bd] Route error: The Repository has been blocked. see: https:/...",
+    "「ysc-config 多仓」子仓解析失败 https://gitee.com/yiwu369/6758/raw/master/%E9%9D%92%E9%BE%99/1.json：HTTP 423 [session-68466e92] Route error: The Repository has been blocked. see: https:/...",
+    "「ysc-config 多仓」子仓解析失败 https://gitlab.com/lzc1021lzc/hjfggzs.hjys/-/raw/main/hjys.free.json：无法解析为 JSON（前 120 字符：�PNG\r\n\u001a\n\u0000\u0000\u0000\rIHDR\u0000\u0000\u0001�\u0000\u0000\u0001�\b\u0006\u0000\u0000\u0000\u0003�1?\u0000\u0000\u0000\u0001sRGB\u0000��\u001c�\u0000\u0000\u0000\u0004sBIT\b\b\b\b|\bd�\u0000\u0000 \u0000IDATx��I�e�u����Ϲ��/��l\u0019I�4�T�T\u0002<��\u0004f\u0001.�d�\u0003M<0\n K�ƖG��）",
+    "「ysc-config 多仓」子仓解析失败 https://gitlab.com/duomv/dzhipy/-/raw/main/index.json：HTTP 404 <!DOCTYPE html> <html class=\"gl-system\" lang=\"en\"> <head> <meta content=\"widt...",
+    "「ysc-config 多仓」子仓解析失败 https://cnb.cool/fish2018/pg/-/git/raw/master/jsm.json：HTTP 403 {\"errcode\":10003,\"errmsg\":\"Repo fish2018/pg has been frozen.\"} ",
+    "「ysc-config 多仓 / 老刘备」的直播源被丢弃：直播源地址不是 http(s)：./libs/tv/tvlive.txt",
+    "「ysc-config 多仓 / 老刘备」的直播源被丢弃：直播源地址不是 http(s)：./lib/tv/ipv6.m3u",
+    "「ysc-config 多仓 / 小马」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「ysc-config 多仓 / 小马」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 小马」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 讴歌」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 讴歌」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 4K小盒子」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 4K小盒子」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 4K小盒子」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 小盒子单仓」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 小盒子单仓」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的直播源被丢弃：直播源地址不是 http(s)：./FM.json",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / SVIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的直播源被丢弃：直播源地址不是 http(s)：./FM.json",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / VIP📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / Clun📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「ysc-config 多仓 / 拾光多仓 / Clun📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv_test.m3u",
+    "「ysc-config 多仓 / 拾光多仓 / Clun📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / Clun📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / Clun📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 俊佬📚在线」的直播源被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 心魔📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 心魔📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 小马📚在线」的直播源被丢弃：直播源地址不是 http(s)：yqk",
+    "「ysc-config 多仓 / 拾光多仓 / 小马📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 小马📚在线」的ijk配置被丢弃：缺少 url",
+    "「ysc-config 多仓 / 拾光多仓 / 寳盒📚在线」的直播源被丢弃：直播源地址不是 http(s)：直播链接自定义",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/iptv.m3u",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./tv/thtv.txt",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./tv/MV.txt",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/huyayqk.m3u",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/douyuyqk.m3u",
+    "「ysc-config 多仓 / 拾光多仓 / 挺好📚在线」的直播源被丢弃：直播源地址不是 http(s)：./lib/yylunbo.m3u",
+    "多个源声明了不同的全局 spider，已按优先级取第一个：ysc-config 多仓 / 肥猫: https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47... | ysc-config 多仓 / 王二小: http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed7... | ysc-config 多仓 / 老刘备: https://raw.githubusercontent.com/Lightconer/tvbox-ysc-co... | ysc-config 多仓 / 小马: https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d... | ysc-config 多仓 / 讴歌: https://ncstatic-file.clewm.net/rsrc/2026/0820/00/fabb11d... | ysc-config 多仓 / 4K小盒子: https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-1... | ysc-config 多仓 / 小盒子单仓: http://xhztv.top/xhz/Yoursmile.jar;md5;69DADB9A99A618EA9E... | ysc-config 多仓 / 拾光多仓 / SVIP📚在线: https://raw.githubusercontent.com/xmbjm/svip/refs/heads/m... | ysc-config 多仓 / 拾光多仓 / VIP📚在线: https://jiekou.netlify.app/svip.jar | ysc-config 多仓 / 拾光多仓 / 动漫城📚在线: https://jihulab.com/clear1/yingmi/-/raw/main/jar/fan.jar | ysc-config 多仓 / 拾光多仓 / Clun📚在线: https://clun.top/pg.jar | ysc-config 多仓 / 拾光多仓 / 俊佬📚在线: http://home.jundie.top:81/jar/top98_1.jar | ysc-config 多仓 / 拾光多仓 / 心魔📚在线: https://gh-proxy.com/raw.githubusercontent.com/yw88075/tv... | ysc-config 多仓 / 拾光多仓 / 小马📚在线: https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d... | ysc-config 多仓 / 拾光多仓 / 寳盒📚在线: https://bitbucket.org/guot55/ygbh/raw/main/pro/jar/vox.jar | ysc-config 多仓 / 拾光多仓 / 挺好📚在线: https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98...",
+    "清洗阶段丢弃了 32 个站点：无可用接口（占位/分组行）（32 个）",
+    "为 2983 个 type:3 站点补写了 per-site jar（它们来自使用了不同 spider 的源）",
+    "为 1 处 jar 补上了 md5 pin（统一/继承）",
+    "15 个 jar 不可达（站点未删除，仅提示）：https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile2.jar、https://raw.githubusercontent.com/Dong-learn9/TVBox-zyjk/main/JAR/Yoursmile.jar、https://tv.youdu.fan:666/毒盒影视/jar/f.jar",
+    "把 459 个站点依赖的死 jar 换成了可用 jar（按 dex 类名匹配，原地址不可达）",
+    "69 个站点依赖的 jar 不可达且找不到含同类名的替代 jar，保持原样"
+  ]
+}

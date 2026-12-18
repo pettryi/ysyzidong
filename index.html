@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅源体检面板</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 20px 60px; background:#0d1117; color:#e6edf3;
+         font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  .sub { color:#8b949e; font-size:13px; margin-bottom:24px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-bottom:26px; }
+  .card { background:#161b22; border:1px solid #21262d; border-radius:10px; padding:14px 16px; }
+  .card .k { color:#8b949e; font-size:12px; margin-bottom:6px; }
+  .card .v { font-size:22px; font-weight:600; }
+  .card .v small { font-size:12px; font-weight:400; color:#8b949e; }
+  h2 { font-size:15px; margin:26px 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { text-align:left; padding:8px 10px; border-bottom:1px solid #21262d; vertical-align:top; }
+  th { color:#8b949e; font-weight:500; font-size:12px; }
+  tr:hover td { background:#161b22; }
+  code { background:#161b22; padding:1px 5px; border-radius:4px; font-size:12px; word-break:break-all; }
+  .ok { color:#3fb950; } .cache { color:#d29922; } .fail { color:#f85149; }
+  .good { color:#3fb950; } .usable { color:#d29922; } .weak { color:#f85149; }
+  .bar { height:5px; background:#21262d; border-radius:3px; overflow:hidden; margin-top:3px; }
+  .bar i { display:block; height:100%; background:#2f81f7; }
+</style>
+</head>
+<body>
+<h1>订阅源体检面板</h1>
+<div class="sub" id="sub"></div>
+<div class="cards" id="cards"></div>
+
+<h2>产物地址</h2>
+<table id="artifacts"></table>
+
+<h2>源抓取状态</h2>
+<table id="sources"></table>
+
+<h2>自洽性</h2>
+<table id="checks"></table>
+
+<script>
+const D = {"generatedAt":"2026-12-18T22:35:56.191Z","totals":{"sources":10,"okSources":10,"cachedSources":0,"repos":76,"rawSites":8027,"sites":3770,"mergedAway":4140,"lives":163,"parses":250,"jars":150,"jarDead":15},"sources":[{"id":"src1-43f9","name":"肥猫","ok":true,"cached":false,"usedUrl":"https://6296.kstore.vip/facat.json","triedUrls":3,"error":null,"repos":1,"sites":40,"spider":"https://img2.gelonghui.com/library/3f9b9-de4a5d2c-7fea-4d70-8a85-79be6c379621.png;md5;3f9b9cac793a3e9b818131c8a7208800","elapsedMs":927},{"id":"src2-3c06","name":"王二小","ok":true,"cached":false,"usedUrl":"https://d.kstore.dev/download/9280/wex.json","triedUrls":3,"error":null,"repos":1,"sites":97,"spider":"http://oss4liview.moji.com/thd_file/2026/12/18/2dc2895ed77d94cfb368acd4bae8cde7.jpg;md5;eccfaa9c5738fe1b4941586f8558416b","elapsedMs":905},{"id":"src3-fe52","name":"老刘备","ok":true,"cached":false,"usedUrl":"https://raw.liucn.cc/box/m.json","triedUrls":1,"error":null,"repos":1,"sites":234,"spider":"https://raw.liucn.cc/box/fty.jar;md5;3d161697458ecbcd2651a749db761ba1","elapsedMs":666},{"id":"src4-9ba1","name":"小马","ok":true,"cached":false,"usedUrl":"https://szyyds.cn/tv/x.json","triedUrls":1,"error":null,"repos":1,"sites":62,"spider":"https://szyyds.cn/tv/x.jpg;md5;4ce29ce27eeff6a73a230dd92d98ba0c","elapsedMs":3772},{"id":"4k-f529","name":"4K小盒子","ok":true,"cached":false,"usedUrl":"http://xhztv.top/4k.json","triedUrls":2,"error":null,"repos":1,"sites":53,"spider":"https://fs-im-kefu.7moor-fs1.com/29397395/4d2c3f00-7d4c-11e5-af15-41bf63ae4ea0/1707044072121/fan.txt;md5;c3e8c08b4cd6f7fd0f868ea48dd42cb2","elapsedMs":488},{"id":"src6-5f61","name":"小盒子单仓","ok":true,"cached":false,"usedUrl":"http://xhztv.top/xhz","triedUrls":1,"error":null,"repos":1,"sites":54,"spider":"http://xhztv.top/xhz/Yoursmile.jar;md5;69DADB9A99A618EA9E2F4E2B92968E41","elapsedMs":676},{"id":"src7-4135","name":"拾光多仓","ok":true,"cached":false,"usedUrl":"http://xmbjm.fh4u.org/dc.txt","triedUrls":1,"error":null,"repos":5,"sites":646,"spider":"https://raw.githubusercontent.com/xmbjm/svip/refs/heads/main/svip.jar","elapsedMs":122711},{"id":"src8-79ff","name":"挺好分享多仓","ok":true,"cached":false,"usedUrl":"http://ztha.top/TVBox/GYCK.json","triedUrls":1,"error":null,"repos":5,"sites":444,"spider":"https://ztha.top/TVBox/ztha.jar;md5;fa149671d3bfb3a718b98c77f47cef45","elapsedMs":104856},{"id":"tvbox-hub-7223","name":"tvbox-hub 精选","ok":true,"cached":false,"usedUrl":"https://guxia66898.github.io/tvbox-hub/dist/curated.json","triedUrls":1,"error":null,"repos":44,"sites":4858,"spider":"https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/custom_spider.jar;md5;eed040a6247f375adbff7ec181f8e0d6","elapsedMs":40123},{"id":"ysc-config-9512","name":"ysc-config 多仓","ok":true,"cached":false,"usedUrl":"https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/%E5%A4%9A%E4%BB%93%E8%AE%A2%E9%98%85.json","triedUrls":1,"error":null,"repos":16,"sites":1539,"spider":"https://img2.gelonghui.com/library/e8e98-1943892b-5e65-47df-a8e0-5e11db6adde1.png;md5;e8e98bebfbddd850cf4e8cff101c3e58‎","elapsedMs":120371}],"checks":[{"name":"肥猫","siteCount":40,"type0":0,"type1":0,"type3":40,"type3SharedSpider":40,"spiderRatio":1,"hasGlobalSpider":true,"jarCount":0,"jarDeadSites":0,"verdict":"good","score":80,"reasons":[]},{"name":"王二小","siteCount":96,"type0":0,"type1":0,"type3":96,"type3SharedSpider":96,"spiderRatio":1,"hasGlobalSpider":true,"jarCount":0,"jarDeadSites":0,"verdict":"good","score":94,"reasons":[]},{"name":"老刘备","siteCount":228,"type0":0,"type1":14,"type3":214,"type3SharedSpider":107,"spiderRatio":0.5,"hasGlobalSpider":true,"jarCount":9,"jarDeadSites":0,"verdict":"weak","score":95,"reasons":["只有 50% 的 type:3 站点依赖全局 spider，其余各自带 jar，客户端可能忽略"]},{"name":"小马","siteCount":61,"type0":1,"type1":15,"type3":45,"type3SharedSpider":41,"spiderRatio":0.9111111111111111,"hasGlobalSpider":true,"jarCount":3,"jarDeadSites":0,"verdict":"good","score":84,"reasons":[]},{"name":"4K小盒子","siteCount":53,"type0":0,"type1":9,"type3":44,"type3SharedSpider":25,"spiderRatio":0.5681818181818182,"hasGlobalSpider":true,"jarCount":9,"jarDeadSites":0,"verdict":"weak","score":79,"reasons":["只有 57% 的 type:3 站点依赖全局 spider，其余各自带 jar，客户端可能忽略"]},{"name":"小盒子单仓","siteCount":54,"type0":0,"type1":0,"type3":54,"type3SharedSpider":54,"spiderRatio":1,"hasGlobalSpider":true,"jarCount":0,"jarDeadSites":0,"verdict":"good","score":84,"reasons":[]},{"name":"拾光多仓","siteCount":462,"type0":2,"type1":53,"type3":407,"type3SharedSpider":402,"spiderRatio":0.9877149877149877,"hasGlobalSpider":true,"jarCount":4,"jarDeadSites":0,"verdict":"good","score":100,"reasons":[]},{"name":"挺好分享多仓","siteCount":409,"type0":1,"type1":15,"type3":393,"type3SharedSpider":386,"spiderRatio":0.9821882951653944,"hasGlobalSpider":true,"jarCount":4,"jarDeadSites":0,"verdict":"good","score":100,"reasons":[]},{"name":"tvbox-hub 精选","siteCount":3090,"type0":67,"type1":290,"type3":2696,"type3SharedSpider":2280,"spiderRatio":0.8456973293768546,"hasGlobalSpider":true,"jarCount":91,"jarDeadSites":0,"verdict":"usable","score":98,"reasons":["只有 85% 的 type:3 站点依赖全局 spider，其余各自带 jar，客户端可能忽略"]},{"name":"ysc-config 多仓","siteCount":1149,"type0":3,"type1":92,"type3":1048,"type3SharedSpider":904,"spiderRatio":0.8625954198473282,"hasGlobalSpider":true,"jarCount":28,"jarDeadSites":0,"verdict":"usable","score":99,"reasons":["只有 86% 的 type:3 站点依赖全局 spider，其余各自带 jar，客户端可能忽略"]},{"name":"全部合集","siteCount":3887,"type0":69,"type1":308,"type3":3471,"type3SharedSpider":3033,"spiderRatio":0.8738115816767502,"hasGlobalSpider":true,"jarCount":98,"jarDeadSites":37,"verdict":"usable","score":78,"reasons":["只有 87% 的 type:3 站点依赖全局 spider，其余各自带 jar，客户端可能忽略","7 个 jar 实测不可达","37 个站点依赖的 jar 打不开"]}],"artifacts":{"multi":{"name":"多仓订阅","file":"/home/runner/work/ysyzidong/ysyzidong/dist/multi.json","url":"https://pettryi.github.io/ysyzidong/multi.json","sites":501},"all":{"name":"全部合集","file":"/home/runner/work/ysyzidong/ysyzidong/dist/all.json","url":"https://pettryi.github.io/ysyzidong/all.json","sites":3770,"verdict":"usable"},"live":{"name":"直播","file":"/home/runner/work/ysyzidong/ysyzidong/dist/live.json","url":"https://pettryi.github.io/ysyzidong/live.json","sites":163},"perSource":[{"name":"肥猫","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src1-43f9.json","url":"https://pettryi.github.io/ysyzidong/site/src1-43f9.json","sites":7,"verdict":"good"},{"name":"王二小","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src2-3c06.json","url":"https://pettryi.github.io/ysyzidong/site/src2-3c06.json","sites":8,"verdict":"good"},{"name":"老刘备","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src3-fe52.json","url":"https://pettryi.github.io/ysyzidong/site/src3-fe52.json","sites":49,"verdict":"weak"},{"name":"小马","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src4-9ba1.json","url":"https://pettryi.github.io/ysyzidong/site/src4-9ba1.json","sites":17,"verdict":"good"},{"name":"4K小盒子","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/4k-f529.json","url":"https://pettryi.github.io/ysyzidong/site/4k-f529.json","sites":3,"verdict":"weak"},{"name":"小盒子单仓","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src6-5f61.json","url":"https://pettryi.github.io/ysyzidong/site/src6-5f61.json","sites":7,"verdict":"good"},{"name":"拾光多仓","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src7-4135.json","url":"https://pettryi.github.io/ysyzidong/site/src7-4135.json","sites":36,"verdict":"good"},{"name":"挺好分享多仓","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/src8-79ff.json","url":"https://pettryi.github.io/ysyzidong/site/src8-79ff.json","sites":1,"verdict":"good"},{"name":"tvbox-hub 精选","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/tvbox-hub-7223.json","url":"https://pettryi.github.io/ysyzidong/site/tvbox-hub-7223.json","sites":357,"verdict":"usable"},{"name":"ysc-config 多仓","file":"/home/runner/work/ysyzidong/ysyzidong/dist/site/ysc-config-9512.json","url":"https://pettryi.github.io/ysyzidong/site/ysc-config-9512.json","sites":16,"verdict":"usable"}]},"conflicts":2133,"groups":1526};
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+el('sub').textContent = '生成于 ' + D.generatedAt + ' · 只做配置合并与可用性检查，不存储任何影视内容';
+
+const t = D.totals;
+el('cards').innerHTML = [
+  ['配置源', t.okSources + ' / ' + t.sources, '可用 / 总数'],
+  ['站点', t.sites, '合并前 ' + t.rawSites],
+  ['去重消除', t.mergedAway, '重复条目'],
+  ['直播 / 解析', t.lives + ' / ' + t.parses, '条'],
+  ['jar', t.jars, '不可达 ' + t.jarDead],
+].map(([k,v,s]) => `<div class="card"><div class="k">${k}</div><div class="v">${v} <small>${s}</small></div></div>`).join('');
+
+const artRows = [['多仓订阅（推荐）', D.artifacts.multi.url]];
+artRows.push(['全部合集', D.artifacts.all.url]);
+if (D.artifacts.live) artRows.push(['直播', D.artifacts.live.url]);
+D.artifacts.perSource.forEach(a => artRows.push([a.name, a.url]));
+el('artifacts').innerHTML = '<tr><th>用途</th><th>地址</th></tr>' +
+  artRows.map(([n,u]) => `<tr><td>${esc(n)}</td><td><code>${esc(u)}</code></td></tr>`).join('');
+
+el('sources').innerHTML = '<tr><th>源</th><th>状态</th><th>仓/站点</th><th>耗时</th><th>地址</th></tr>' +
+  D.sources.map(s => {
+    const cls = s.ok ? (s.cached ? 'cache' : 'ok') : 'fail';
+    const label = s.ok ? (s.cached ? '缓存' : '成功') : '失败';
+    const info = s.ok ? esc(s.usedUrl) : esc(s.error || '');
+    return `<tr><td>${esc(s.name)}</td><td class="${cls}">${label}</td><td>${s.repos} / ${s.sites}</td><td>${(s.elapsedMs/1000).toFixed(1)}s</td><td><code>${info}</code></td></tr>`;
+  }).join('');
+
+el('checks').innerHTML = '<tr><th>仓</th><th>站点</th><th>type3 依赖全局 spider</th><th>评分</th><th>判定</th></tr>' +
+  D.checks.map(c => {
+    const label = c.verdict === 'good' ? '自洽' : c.verdict === 'usable' ? '可用' : '偏弱';
+    return `<tr><td>${esc(c.name)}</td><td>${c.siteCount}</td><td>${(c.spiderRatio*100).toFixed(0)}%
+      <div class="bar"><i style="width:${(c.spiderRatio*100).toFixed(0)}%"></i></div></td><td>${c.score}</td>
+      <td class="${c.verdict}">${label}</td></tr>`;
+  }).join('');
+</script>
+</body>
+</html>
