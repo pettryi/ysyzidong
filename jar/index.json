@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:51:53.683Z",
+  "generatedAt": "2026-12-20T04:52:15.116Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
@@ -1861,6 +1861,15 @@
       "sources": [
         "all"
       ]
+    },
+    {
+      "original": "https://pettryi.github.io/yingshicang/jar/svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "error": "HTTP 404 / 9379B",
+      "sites": 2,
+      "sources": [
+        "adult"
+      ],
+      "failedAt": "2026-12-20T04:52:15.116Z"
     },
     {
       "original": "https://raw.iqiq.io/zhanghong1983/TVBOXZY/main/JAR/Yoursmile2.jar",
