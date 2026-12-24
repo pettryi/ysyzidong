@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:02:11.405Z",
+  "generatedAt": "2026-12-24T05:03:59.293Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
