@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:33:55.383Z",
+  "generatedAt": "2026-12-26T10:59:38.785Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
@@ -1194,6 +1194,20 @@
       "pin": "",
       "via": "direct",
       "fetchedAt": "2026-12-23T05:02:11.404Z"
+    },
+    {
+      "original": "https://pettryi.github.io/yingshicang/jar/svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "file": "svip-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e-91eb942e.jar",
+      "md5": "91eb942e44d1154447df4f91ed714488",
+      "sha256": "4b7f62d48b5c295112c1dbacb8a3a2d152893e219a03d93c26806d40d5afa3cf",
+      "bytes": 1937792,
+      "sites": 2,
+      "sources": [
+        "adult"
+      ],
+      "pin": "",
+      "via": "direct",
+      "fetchedAt": "2026-12-26T10:59:38.784Z"
     },
     {
       "original": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lib/Aoki.jar",
