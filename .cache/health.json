@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T02:05:16.734Z",
+  "updatedAt": "2026-12-29T04:26:47.060Z",
   "sources": {
     "a-17ae": {
       "okStreak": 4,
@@ -17,32 +17,32 @@
       "lastVia": "network"
     },
     "src1-43f9": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src2-3c06": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src3-fe52": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src4-9ba1": {
-      "okStreak": 1,
+      "okStreak": 2,
       "failStreak": 0,
       "lastFail": "2026-12-27T01:32:20.932Z",
       "lastVia": "network",
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true
     },
     "src5-4857": {
@@ -60,9 +60,9 @@
       "lastVia": "network"
     },
     "4k-f529": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
@@ -88,16 +88,16 @@
       "lastVia": "network"
     },
     "tvbox-hub-7223": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "ysc-config-9512": {
-      "okStreak": 38,
+      "okStreak": 39,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
@@ -116,23 +116,23 @@
       "lastVia": "network"
     },
     "src6-5f61": {
-      "okStreak": 18,
+      "okStreak": 19,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src7-4135": {
-      "okStreak": 18,
+      "okStreak": 19,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     },
     "src8-79ff": {
-      "okStreak": 18,
+      "okStreak": 19,
       "failStreak": 0,
-      "lastOk": "2026-12-28T02:05:16.734Z",
+      "lastOk": "2026-12-29T04:26:47.060Z",
       "everOk": true,
       "lastVia": "network"
     }
