@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:22:19.413Z",
+  "generatedAt": "2027-01-01T12:51:25.988Z",
   "note": "镜像自公开配置引用的第三方 jar，仅作可达性兜底；版权归原作者",
   "sources": [
     "https://cdn.jsdelivr.net/gh/pettryi/tvbox-subscribe-adult@gh-pages/adult.json"
@@ -1920,7 +1920,7 @@
       "sources": [
         "adult"
       ],
-      "failedAt": "2026-12-28T13:11:05.391Z"
+      "failedAt": "2027-01-01T12:51:25.987Z"
     },
     {
       "original": "https://raw.githubusercontent.com/cluntop/tvbox/main/jar/XYQ.jar",
